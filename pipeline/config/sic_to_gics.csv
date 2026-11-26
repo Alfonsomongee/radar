@@ -1,0 +1,72 @@
+sic_from,sic_to,gics_sector,note
+100,999,Consumer Staples,agriculture
+1000,1099,Materials,metal mining
+1200,1299,Energy,coal
+1300,1399,Energy,oil and gas extraction and services
+1400,1499,Materials,nonmetallic minerals
+1500,1799,Industrials,construction
+1520,1531,Consumer Discretionary,homebuilders
+2000,2199,Consumer Staples,food beverages tobacco
+2200,2399,Consumer Discretionary,textiles and apparel
+2400,2499,Materials,lumber and wood
+2500,2599,Consumer Discretionary,furniture
+2600,2699,Materials,paper and packaging
+2700,2799,Communication Services,publishing and printing
+2700,2759,,printing vs publishing: manual
+2800,2829,Materials,chemicals
+2830,2836,Health Care,pharmaceuticals and biologics
+2840,2844,Consumer Staples,household and personal products
+2850,2899,Materials,paints and other chemicals
+2900,2999,Energy,petroleum refining
+3000,3099,Materials,rubber and plastics
+3011,3011,Consumer Discretionary,tires
+3100,3199,Consumer Discretionary,leather and footwear
+3200,3299,Materials,stone clay glass
+3300,3399,Materials,primary metals
+3400,3499,Industrials,fabricated metal products
+3410,3412,Materials,metal cans
+3500,3569,Industrials,industrial machinery
+3570,3579,Information Technology,computers and office equipment
+3580,3599,Industrials,machinery
+3600,3629,Industrials,electrical equipment
+3630,3639,Consumer Discretionary,household appliances
+3640,3649,Industrials,lighting and wiring
+3650,3652,Consumer Discretionary,household audio and video
+3660,3669,Information Technology,communications equipment
+3670,3679,Information Technology,semiconductors and electronic components
+3690,3699,Industrials,misc electrical equipment
+3700,3799,Industrials,transportation equipment
+3711,3711,,motor vehicles vs trucks: manual
+3713,3716,Industrials,truck bodies and trailers
+3714,3714,Consumer Discretionary,auto parts
+3751,3751,Consumer Discretionary,motorcycles
+3800,3899,,instruments: manual
+3812,3812,Industrials,defense electronics and navigation
+3841,3851,Health Care,medical instruments and supplies
+3900,3999,Consumer Discretionary,misc manufacturing
+4000,4799,Industrials,transportation
+4800,4899,Communication Services,telecommunications and broadcasting
+4900,4999,Utilities,utilities
+4950,4959,Industrials,waste management
+5000,5199,,wholesale: manual
+5200,5999,Consumer Discretionary,retail
+5300,5399,,general merchandise: manual
+5400,5499,Consumer Staples,food stores
+5900,5999,,misc retail and drug stores: manual
+6000,6499,Financials,banks brokers insurance
+6500,6553,Real Estate,real estate
+6700,6799,Financials,holding and investment offices
+6798,6798,Real Estate,REIT
+7000,7099,Consumer Discretionary,hotels
+7200,7299,Consumer Discretionary,personal services
+7300,7399,Industrials,business services
+7310,7319,Communication Services,advertising
+7370,7379,,software and internet: manual
+7389,7389,,misc business services: manual
+7500,7599,Consumer Discretionary,auto services
+7800,7899,Communication Services,motion pictures
+7900,7999,Consumer Discretionary,amusement and recreation
+8000,8099,Health Care,health services
+8200,8299,Consumer Discretionary,education
+8700,8799,Industrials,engineering and management services
+8731,8731,,commercial research: manual

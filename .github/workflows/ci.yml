@@ -1,0 +1,64 @@
+name: CI
+
+# One run per change: pushes to main and pull requests (not both for the same commit), and
+# nothing for documentation-only changes, to save Actions minutes on the private repo.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "**/*.md", "scripts/**"]
+  pull_request:
+    paths-ignore: ["docs/**", "**/*.md", "scripts/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pipeline:
+    name: Pipeline (Python)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.3  # no floating major tag upstream
+        with:
+          enable-cache: true
+          cache-dependency-glob: pipeline/uv.lock
+      - name: Install
+        run: uv sync --locked --python 3.12
+      - name: Lint
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Types
+        run: uv run pyright
+      - name: Tests (no network)
+        run: uv run pytest -m "not live"
+      - name: CLI smoke test
+        run: uv run radar --help && uv run radar version
+
+  web:
+    name: Web (Next.js)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Types
+        run: npm run typecheck
+      - name: Tests
+        run: npm test

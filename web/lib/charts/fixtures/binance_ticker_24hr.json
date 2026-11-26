@@ -1,0 +1,30 @@
+[
+ {
+  "symbol": "BTCUSDT",
+  "openPrice": "59031.29000000",
+  "highPrice": "61622.38000000",
+  "lowPrice": "57300.38000000",
+  "lastPrice": "60793.36000000",
+  "volume": "26823.13633000",
+  "quoteVolume": "1600349205.31931450",
+  "openTime": 1795598537001,
+  "closeTime": 1795684937001,
+  "firstId": 6910510034,
+  "lastId": 6915669289,
+  "count": 5159256
+ },
+ {
+  "symbol": "ETHUSDT",
+  "openPrice": "1642.14000000",
+  "highPrice": "1730.00000000",
+  "lowPrice": "1608.86000000",
+  "lastPrice": "1699.05000000",
+  "volume": "405534.60090000",
+  "quoteVolume": "676636254.58472700",
+  "openTime": 1795598537005,
+  "closeTime": 1795684937005,
+  "firstId": 4540115632,
+  "lastId": 4542785848,
+  "count": 2670217
+ }
+]

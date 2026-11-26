@@ -1,0 +1,94 @@
+{
+ "items": [
+  {
+   "project": "en.wikipedia",
+   "article": "Apple_Inc.",
+   "granularity": "daily",
+   "timestamp": "2026110400",
+   "access": "all-access",
+   "agent": "user",
+   "views": 5082
+  },
+  {
+   "project": "en.wikipedia",
+   "article": "Apple_Inc.",
+   "granularity": "daily",
+   "timestamp": "2026110500",
+   "access": "all-access",
+   "agent": "user",
+   "views": 4720
+  },
+  {
+   "project": "en.wikipedia",
+   "article": "Apple_Inc.",
+   "granularity": "daily",
+   "timestamp": "2026110600",
+   "access": "all-access",
+   "agent": "user",
+   "views": 4546
+  },
+  {
+   "project": "en.wikipedia",
+   "article": "Apple_Inc.",
+   "granularity": "daily",
+   "timestamp": "2026110700",
+   "access": "all-access",
+   "agent": "user",
+   "views": 3776
+  },
+  {
+   "project": "en.wikipedia",
+   "article": "Apple_Inc.",
+   "granularity": "daily",
+   "timestamp": "2026110800",
+   "access": "all-access",
+   "agent": "user",
+   "views": 3870
+  },
+  {
+   "project": "en.wikipedia",
+   "article": "Apple_Inc.",
+   "granularity": "daily",
+   "timestamp": "2026110900",
+   "access": "all-access",
+   "agent": "user",
+   "views": 5452
+  },
+  {
+   "project": "en.wikipedia",
+   "article": "Apple_Inc.",
+   "granularity": "daily",
+   "timestamp": "2026111000",
+   "access": "all-access",
+   "agent": "user",
+   "views": 5632
+  },
+  {
+   "project": "en.wikipedia",
+   "article": "Apple_Inc.",
+   "granularity": "daily",
+   "timestamp": "2026111100",
+   "access": "all-access",
+   "agent": "user",
+   "views": 5240
+  },
+  {
+   "project": "en.wikipedia",
+   "article": "Apple_Inc.",
+   "granularity": "daily",
+   "timestamp": "2026111200",
+   "access": "all-access",
+   "agent": "user",
+   "views": 8578
+  },
+  {
+   "project": "en.wikipedia",
+   "article": "Apple_Inc.",
+   "granularity": "daily",
+   "timestamp": "2026111300",
+   "access": "all-access",
+   "agent": "user",
+   "views": 7901
+  }
+ ]
+}

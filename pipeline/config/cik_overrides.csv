@@ -1,0 +1,67 @@
+ticker,start,cik,name,reason
+AABA,1999-12-08,1011006,Altaba Inc (formerly Yahoo Inc),EDGAR former name YAHOO INC; Massive has no result
+AGN,1996-01-02,850693,Allergan Inc,EDGAR ALLERGAN INC; interval split at 2015-03-17
+AGN,2015-03-17,1578845,Allergan plc (formerly Actavis plc),EDGAR former names Actavis plc / Actavis Ltd
+ANRZQ,2011-06-02,1301063,Alpha Natural Resources Inc,EDGAR name match; 10-Q/10-K in interval
+APOL,2002-05-15,929887,Apollo Group Inc,EDGAR former name APOLLO GROUP INC; Massive CIK was a different company
+ATGE,2009-06-09,730464,DeVry Inc,EDGAR former names DEVRY EDUCATION GROUP / Adtalem
+ATVI,2015-08-31,718877,Activision Blizzard Inc,EDGAR name match
+BCR,1996-01-02,9892,C R Bard Inc,EDGAR BARD C R INC; Massive CIK was a different company
+BTUUQ,2006-11-20,1064728,Peabody Energy Corp,EDGAR name match (ticker BTU)
+CCEP,2016-01-04,1491675,Coca-Cola Enterprises Inc,EDGAR former name COCA-COLA ENTERPRISES INC; CCEP plc listed only from 2016-05-31
+CMCSK,2015-09-21,1166691,Comcast Corp (Class A Special),Secondary share class of Comcast
+CTLT,2020-09-21,1596783,Catalent Inc,EDGAR name match
+CXO,2016-02-22,1358071,Concho Resources Inc,EDGAR name match
+DAY,2024-02-01,1725057,Dayforce Inc (formerly Ceridian),EDGAR former name Ceridian HCM Holding
+DXC,1996-01-02,23082,Computer Sciences Corp,Pre-2017 interval is CSC (DXC Technology is CIK 1688568 from 2017)
+EL,2006-01-05,1001250,Estee Lauder Companies Inc,datasets CIK; EDGAR name and ticker EL match
+EMC,1996-03-28,790070,EMC Corp,EDGAR EMC CORP with 10-Q/10-K in interval; Massive CIK was VMware
+ETFC,2004-04-01,1015780,E*TRADE Financial Corp,EDGAR name match
+FBHS,2016-06-24,1519751,Fortune Brands Home & Security,EDGAR former name; now Fortune Brands Innovations
+FRC,2019-01-02,1132979,First Republic Bank,EDGAR name match; filed with the FDIC (no 10-K/10-Q on EDGAR)
+GE,1996-01-02,40545,General Electric Co,datasets CIK; EDGAR ticker GE matches (GE Aerospace rebrand)
+HES,1996-01-02,4447,Hess Corp,EDGAR name match
+HOLX,2016-03-30,859737,Hologic Inc,EDGAR name match
+HSH,1996-01-02,23666,Hillshire Brands (formerly Sara Lee),EDGAR former names Sara Lee Corp
+IBM,1996-01-02,51143,International Business Machines,datasets CIK; EDGAR ticker IBM matches
+INFO,2017-06-02,1598014,IHS Markit Ltd,EDGAR name match
+JNPR,2006-06-02,1043604,Juniper Networks Inc,EDGAR name match
+KDP,2008-10-07,1418135,Dr Pepper Snapple Group,EDGAR former name Dr Pepper Snapple Group
+KVUE,2023-08-25,1944048,Kenvue Inc,EDGAR name and ticker match
+LDOS,2009-12-21,1336920,SAIC Inc,EDGAR former name SAIC Inc (now Leidos)
+LVLT,2014-11-05,794323,Level 3 Communications Inc,EDGAR former name LEVEL 3 COMMUNICATIONS INC; Massive CIK was a different entity
+MRO,1996-01-02,101778,Marathon Oil Corp,EDGAR name match
+MXIM,2018-12-03,743316,Maxim Integrated Products,EDGAR name match
+NBL,2007-10-08,72207,Noble Energy Inc,EDGAR name match
+PETM,2012-10-05,863157,PetSmart Inc,EDGAR name match with 10-Q/10-K in interval; Massive CIK was a different entity
+PSKY,2025-08-08,2041610,Paramount Skydance Corp,EDGAR former name Paramount Skydance Corp from 2025-08-07
+PXD,2008-09-24,1038357,Pioneer Natural Resources,EDGAR name match
+RHT,2009-07-27,1087423,Red Hat Inc,EDGAR name match
+RRD,1996-01-02,29669,RR Donnelley & Sons,EDGAR name match; Massive CIK was a spin-off
+SMCI,2024-03-18,1375365,Super Micro Computer Inc,datasets CIK; EDGAR ticker SMCI matches
+TMUS,2009-06-30,1283699,MetroPCS Communications,EDGAR former name METROPCS COMMUNICATIONS (now T-Mobile US)
+TSS,2008-01-02,721683,Total System Services Inc,EDGAR name match
+TWTR,2018-06-07,1418091,Twitter Inc,EDGAR name match
+VAR,2007-02-12,203527,Varian Medical Systems,EDGAR name match
+VIAV,2000-07-27,912093,JDS Uniphase Corp,EDGAR former name JDS UNIPHASE CORP (now Viavi)
+WBD,2022-04-11,1437107,Warner Bros. Discovery Inc,EDGAR name match (former Discovery Inc)
+WCG,2018-09-17,1279363,WellCare Health Plans,EDGAR name match
+WYND,2006-08-01,1361658,Wyndham Worldwide Corp,EDGAR former name WYNDHAM WORLDWIDE CORP
+FOXA,2004-12-20,1308161,Twenty-First Century Fox (formerly News Corp),EDGAR former name NEWS CORP; split at 2019-03-19
+FOX,2015-09-21,1308161,Twenty-First Century Fox (Class B),Same CIK as FOXA before 2019-03-19
+BNY,2026-05-21,1390777,The Bank of New York Mellon Corp,"Ticker change BK->BNY (2026-05-21); the EDGAR name match picked CIK 216543, which has no companyfacts (404)"
+AET,1996-01-02,1122304,AETNA INC /PA/,"EDGAR AETNA INC /PA/; Massive gave 2648 (Aetna Services, last 10-K 2001)"
+ARNC,1996-01-02,4281,Arconic Inc (formerly Alcoa Inc; now Howmet Aerospace),"EDGAR former names Arconic Inc. / ALCOA INC; Massive gave 1790982 (Arconic Corp, spun off 2020)"
+CCE,1998-10-08,1491675,Coca-Cola Enterprises Inc (2010 registrant),"EDGAR former name COCA-COLA ENTERPRISES, INC.; Massive gave 1650107 (CCEP, files 20-F); before 2010-10 the old CCE, outside the 2012 window"
+CHK,2006-03-03,895126,Chesapeake Energy Corp (now Expand Energy),"EDGAR former name CHESAPEAKE ENERGY CORP; Massive gave 19731 (Chesapeake Corp /VA/, now Canal Corp)"
+CVC,2010-12-20,1053112,CABLEVISION SYSTEMS CORP /NY,"EDGAR CABLEVISION SYSTEMS CORP /NY; Massive gave 784681 (CSC Holdings, subsidiary without XBRL facts)"
+DISCA,2010-03-01,1437107,Discovery Communications Inc (now Warner Bros. Discovery),"EDGAR former names Discovery, Inc. / Discovery Communications, Inc.; Massive gave 1024333 (no 10-K)"
+DISCK,2014-08-07,1437107,Discovery Communications Inc (now Warner Bros. Discovery),"EDGAR former names Discovery, Inc. / Discovery Communications, Inc.; Massive gave 1024333 (no 10-K)"
+HRS,2008-09-22,202058,Harris Corp (now L3Harris),EDGAR former name HARRIS CORP /DE/; Massive gave 216374 (no 10-K)
+RTN,1996-01-02,1047122,RAYTHEON CO/,"EDGAR RAYTHEON CO/ (10-K to 2020); Massive gave 82267 (old Raytheon, last 10-K 2013)"
+IR,2010-11-17,1466258,Ingersoll-Rand plc (now Trane Technologies),EDGAR former name Ingersoll-Rand plc; split at 2020-03-03
+IR,2020-03-03,1699150,Ingersoll Rand Inc. (formerly Gardner Denver Holdings),"EDGAR former name GARDNER DENVER HOLDINGS, INC."
+BHGE,1996-01-02,808362,Baker Hughes Inc,EDGAR former name BAKER HUGHES INC (to 2017-06-30); split at 2017-07-05
+BHGE,2017-07-05,1701605,"Baker Hughes, a GE company","EDGAR former name Baker Hughes a GE Co (now Baker Hughes Co, BKR)"
+FTI,2009-06-05,1135152,FMC Technologies Inc,EDGAR FMC TECHNOLOGIES INC; split at 2017-01-17
+FTI,2017-01-17,1681459,TechnipFMC plc,EDGAR TechnipFMC plc

@@ -1,0 +1,80 @@
+name: Weekly run
+
+# SPEC §4.2: Saturday 06:00 UTC. Prices + EURUSD + VIX + dq + market publication, then
+# fundamentals of companies with new filings, then eligibility -> scoring -> strategy ->
+# ledger -> publication -> Telegram summary. Data lives in Supabase Storage (Parquet) and
+# Postgres. Scheduled workflows only run from the default branch, so the code to run is
+# taken from the repository variable PIPELINE_REF (a phase branch) when it is set.
+
+on:
+  schedule:
+    - cron: "0 6 * * 6"
+  workflow_dispatch:
+    inputs:
+      as_of:
+        description: "Session t (YYYY-MM-DD); empty = last close"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: radar-pipeline
+  cancel-in-progress: false
+
+jobs:
+  weekly:
+    name: Weekly
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: pipeline
+    env:
+      ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+      ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+      MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
+      TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
+      LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+      LLM_MODEL: ${{ vars.LLM_MODEL }}
+      LLM_MAX_REQUESTS_PER_DAY: ${{ vars.LLM_MAX_REQUESTS_PER_DAY }}
+      LLM_MONTHLY_BUDGET_USD: ${{ vars.LLM_MONTHLY_BUDGET_USD }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ vars.PIPELINE_REF || github.ref }}
+      - uses: astral-sh/setup-uv@v10.3.3  # no floating major tag upstream
+        with:
+          enable-cache: true
+          cache-dependency-glob: pipeline/uv.lock
+      - name: Install
+        run: uv sync --locked --python 3.12 --no-dev
+      - name: Prices, FX, VIX, dq and market publication
+        run: uv run --no-dev radar run weekly --to prices
+      - name: Fundamentals (companies with a new filing only)
+        run: uv run --no-dev radar ingest fundamentals
+      - name: Scoring, strategy, ledger, publication and summary
+        run: uv run --no-dev radar run scoring --publish --notify --as-of "${{ inputs.as_of }}"
+      # SPEC §4 step 12 (V1): qualitative analyst; never blocks the weekly run (caps and
+      # provider errors are reported by Telegram from inside the step).
+      - name: LLM analyst (candidates with a new filing)
+        continue-on-error: true
+        timeout-minutes: 30
+        run: uv run --no-dev radar llm --publish --notify
+      - name: Notify failure
+        if: failure()
+        run: >
+          uv run --no-dev radar notify test --message
+          "Radar S&P 500: fallo en la ejecución semanal (${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"

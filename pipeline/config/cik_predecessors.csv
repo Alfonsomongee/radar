@@ -1,0 +1,11 @@
+successor_cik,predecessor_cik,effective,name,reason
+0002115436,0000034088,2026-07-01,ExxonMobil Holdings Corp (XOM),holding-company reorganization (8-K 2026-07-01 items 2.01/3.03); history before Q3 2026 filed under Exxon Mobil Corp
+0001841666,0000006769,,APA Corp (APA),holding-company reorganization 2021; history filed under APACHE CORP (EDGAR former names verified 2026-11-14)
+0001730168,0001649338,,Broadcom Inc (AVGO),redomiciliation 2018; history filed under Broadcom Ltd (EDGAR former names verified 2026-11-14)
+0001730168,0001441634,,Broadcom Inc (AVGO),"Avago Technologies Ltd, predecessor of Broadcom Ltd (2016) (EDGAR former names verified 2026-11-14)"
+0002012383,0001364742,,BlackRock Inc (BLK),holding-company reorganization 2024; history filed under the old BlackRock Inc (now BlackRock Finance) (EDGAR former names verified 2026-11-14)
+0001739940,0000701221,,Cigna Group (CI),new holding company 2018 (Express Scripts); history filed under CIGNA CORP (now Cigna Holding Co) (EDGAR former names verified 2026-11-14)
+0001744489,0001001039,,Walt Disney Co (DIS),new holding company 2019 (21CF); history filed under WALT DISNEY CO/ (now TWDC Enterprises 18) (EDGAR former names verified 2026-11-14)
+0001623613,0000069499,,Mylan N.V. (MYL),inversion 2015; history filed under MYLAN INC. (EDGAR former names verified 2026-11-14)
+0001732845,0001636023,,WestRock Co (WRK),new holding company 2018 (KapStone); history filed under the old WestRock Co (now WRKCo) (EDGAR former names verified 2026-11-14)
+0001770450,0000108772,,Xerox Holdings (XRX),holding-company reorganization 2019; history filed under XEROX CORP (EDGAR former names verified 2026-11-14)

@@ -1,0 +1,2 @@
+-- Initial migration (Phase 0): intentionally empty.
+-- Tables arrive with their phases (ROADMAP): tickers, prices... in Phase 1.

@@ -1,0 +1,42 @@
+{
+ "head": {
+  "vars": [
+   "ticker",
+   "article"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "ticker": {
+     "type": "literal",
+     "value": "TKO"
+    },
+    "article": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/TKO_Group_Holdings"
+    }
+   },
+   {
+    "ticker": {
+     "type": "literal",
+     "value": "XOM"
+    },
+    "article": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/ExxonMobil"
+    }
+   },
+   {
+    "ticker": {
+     "type": "literal",
+     "value": "TKO"
+    },
+    "article": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/WWE"
+    }
+   }
+  ]
+ }
+}

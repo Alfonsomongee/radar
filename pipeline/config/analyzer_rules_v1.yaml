@@ -1,0 +1,119 @@
+# Reglas del analizador de posiciones (módulo Patrimonio). Fuente de verdad de los NÚMEROS;
+# docs/ANALYZER.md describe el significado de cada regla (mismos IDs).
+#
+# ESTADO: PROVISIONAL. Ningún umbral se ha calibrado con datos: son anclas razonables que el
+# propietario puede revisar ANTES de la primera medición. Cambiar un número exige versión nueva
+# (analyzer-v2) + ADR + actualizar tests/fixtures/analyzer_rules_snapshot.yaml en el mismo commit.
+# Nunca se ajusta un umbral para que "VENDER" acierte más (misma disciplina que la estrategia).
+#
+# El veredicto lo calcula SOLO este motor determinista. El LLM explica; no decide.
+
+version: analyzer-v1
+status: PROVISIONAL
+
+# --- Perfil NÚCLEO: fondos indexados. Nunca emite VENDER por técnico. -----------------------
+nucleo:
+  verdicts: [MANTENER, APORTAR_AQUI, REVISAR]
+  band_underweight_pp: 2.0     # peso < objetivo - banda  -> APORTAR_AQUI (el más infraponderado recibe la próxima aportación)
+  band_overweight_pp: 5.0      # peso > objetivo + banda  -> REVISAR (no se vende: se deja de aportar y se revisa el objetivo)
+  nav_stale_days: 5            # valor liquidativo más antiguo que esto -> REVISAR (precio no fiable)
+  review_on_cost_incident: true   # coste con origen pendiente / traspaso sin confirmar -> REVISAR
+  review_without_target: true     # sin target_allocation definido -> REVISAR
+
+# --- Perfil RADAR: posiciones con signal_id. Usa las reglas X1-X8 de STRATEGY.md tal cual. ---
+radar:
+  verdicts: [MANTENER, REDUCIR, VENDER]
+  # Una regla X "casi disparada" se muestra cuando su proximidad (0 = lejos, 1 = disparada) supera este valor.
+  near_trigger_proximity: 0.75
+  # Qué veredicto produce cada regla cuando se dispara (la precedencia es la de STRATEGY §8).
+  fired_verdict:
+    X1: VENDER
+    X2: VENDER
+    X4: REDUCIR      # vende la mitad
+    X5: VENDER
+    X6: VENDER
+    X7: VENDER
+    X8: VENDER
+  # AÑADIR no existe en este perfil (2026-11-13): el veto V5 de STRATEGY §5 impide una señal nueva
+  # mientras haya posición abierta del ticker, y A-1.0 no piramida. Exigir una señal activa para
+  # AÑADIR era un camino imposible. Los veredictos son solo MANTENER · REDUCIR · VENDER.
+
+# --- Perfil LIBRE: NVIDIA, ETH, BTC y cualquier posición fuera del radar. --------------------
+# Puntuación 0-100 de agotamiento y riesgo de techo. Alto = más riesgo de techo.
+# Cada regla suma puntos:
+#   linear: 0 puntos en `lo`, todos los puntos en `hi`, interpolación lineal entre ambos
+#           (si hi < lo la regla es descendente: más bajo = más puntos).
+#   flag:   todos los puntos si se cumple, 0 si no.
+# Score = 100 * puntos obtenidos / puntos máximos aplicables. El denominador es 100 para empresas del
+# S&P 500 y 85 para el resto (el componente `fundamentales` no aplica y su máximo sale del
+# denominador). Un DATO QUE FALTA (sin volumen, sin OHLC...) suma 0 puntos y NO reduce el
+# denominador: el denominador depende solo de la clase de activo, nunca de la disponibilidad de datos.
+libre:
+  verdicts: [MANTENER, VIGILAR, REDUCIR, VENDER]
+  scoring:
+    missing_data: zero_points          # sin dato = 0 puntos, listado como "sin dato"
+    denominator: applicable_components # solo cambia con applies_to (S&P 500), nunca con datos ausentes
+  thresholds:
+    vigilar_min: 35
+    reducir_min: 55
+    vender_min: 75
+    vender_requires_ruptura_points: 10   # VENDER exige además una ruptura activa; si no, se queda en REDUCIR
+  components:
+    extension:            # cuánto se ha estirado el precio
+      max_points: 25
+      rules:
+        rsi_weekly:            {kind: linear, lo: 65.0, hi: 80.0, points: 7}   # RSI(14) semanal
+        d50_atr:               {kind: linear, lo: 1.5,  hi: 4.5,  points: 7}   # (C - SMA50) / ATR14, diario (STRATEGY D50)
+        dist_sma200_pct:       {kind: linear, lo: 0.20, hi: 0.50, points: 6}   # C / SMA200 - 1
+        consecutive_up_weeks:  {kind: linear, lo: 5,    hi: 10,   points: 5}   # semanas seguidas con cierre al alza
+    agotamiento:          # señales de que la subida pierde fuerza
+      max_points: 25
+      rules:
+        rsi_divergence_weekly: {kind: flag, points: 8}                          # nuevo máximo de 26 sem. con RSI semanal menor que en el máximo anterior
+        volume_climax:         {kind: flag, points: 6}                          # volumen semanal >= 2x media 20 sem. con cierre en el 40 % inferior del rango y máximo de 26 sem.
+        distribution_days:     {kind: linear, lo: 3, hi: 7, points: 6}         # sesiones de las últimas 25 con cierre -0,2 % o peor y volumen > el de la sesión anterior
+        obv_divergence:        {kind: flag, points: 5}                          # máximo de 13 sem. en precio sin máximo en OBV
+    ruptura:              # la tendencia se rompe
+      max_points: 25
+      rules:
+        chandelier_break:             {kind: flag, points: 10}                  # cierre < Chandelier (máx. 22 sesiones - 3 x ATR22)
+        weekly_close_below_sma50:     {kind: flag, points: 8}
+        weekly_close_below_sma200:    {kind: flag, points: 7}
+    fundamentales:        # solo empresas del S&P 500 (datos del radar)
+      max_points: 15
+      applies_to: sp500
+      rules:
+        fund_rank:                {kind: linear, lo: 50.0, hi: 25.0, points: 4}  # FundRank (descendente)
+        conv_rank:                {kind: linear, lo: 50.0, hi: 25.0, points: 3}  # ConvRank (descendente)
+        x5_triggered:             {kind: flag, points: 4}                        # deterioro fundamental X5 con los datos actuales
+        earnings_within_sessions: {kind: flag, points: 2, sessions: 3}           # resultados en <= 3 sesiones
+        radar_entry_rules_failed: {kind: flag, points: 2}                        # hoy no cumpliría C1-C4 de entrada del radar
+    sentimiento:          # contexto de mercado: SOLO suma
+      max_points: 10
+      rules:
+        vix:           {kind: linear, lo: 20.0, hi: 35.0, points: 4}
+        vix_vix3m:     {kind: linear, lo: 1.00, hi: 1.15, points: 3}
+        breadth200:    {kind: linear, lo: 0.50, hi: 0.30, points: 3}             # % de empresas sobre su SMA200 (descendente)
+
+# --- Calendario (docs/ANALYZER.md §4.3) --------------------------------------------------------
+# Las ventanas en SESIONES están pensadas para acciones (~252 sesiones/año). La cripto cotiza 24/7
+# (365 días/año): para el mismo horizonte económico, una ventana de N sesiones equivale a
+# round(N * 365 / 252) días naturales. Los indicadores SEMANALES (RSI(14), SMA50/200 semanales,
+# máximos de 26/13 semanas, semanas al alza) tienen 52 semanas al año en ambos mercados y no se escalan.
+calendar:
+  stock_sessions_per_year: 252
+  crypto_days_per_year: 365
+
+# --- Medición de los veredictos (docs/ANALYZER.md §7) -----------------------------------------
+tracking:
+  horizons_weeks: [4, 13, 26]
+  benchmark: SPY_EUR            # PROVISIONAL: acierto de VENDER = rentabilidad a 13 sem. del activo < la del benchmark
+  # Unidad independiente del contraste: el EPISODIO de venta, no el análisis. Análisis consecutivos en
+  # VENDER sobre la misma posición cuentan como 1 episodio, medido desde su primer VENDER. Un episodio
+  # termina al volver a MANTENER o al cerrarse la posición; un VENDER posterior abre otro.
+  sell_episode:
+    verdict: VENDER
+    ends_on: [MANTENER, POSICION_CERRADA]
+    measured_from: first_sell_date
+  review_min_sell_episodes: 30  # tras 30 EPISODIOS VENDER con 13 sem. cumplidas se contrasta contra el azar
+  review_alpha: 0.10            # p-valor unilateral del contraste binomial frente a la tasa base; > alpha => "reglas en revisión"

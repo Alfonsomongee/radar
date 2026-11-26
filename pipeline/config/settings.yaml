@@ -1,0 +1,45 @@
+# Configuración no secreta del pipeline. Los secretos van SOLO en variables de
+# entorno (ver ../../.env.example y SPEC §8); las variables de entorno tienen
+# prioridad sobre este archivo.
+
+strategy_file: config/strategy_a_v1.yaml
+
+storage:
+  bucket: radar-data            # DATA §3, bucket privado de Supabase Storage
+
+providers:                      # DATA §1 (límites del proveedor o propios)
+  edgar:
+    max_requests_per_second: 5  # la SEC permite 10/s; usamos <= 5/s
+  fmp:
+    max_requests_per_minute: 750
+  finnhub:
+    max_requests_per_minute: 60
+  alpaca:                       # plan Basic: 200/min (ADR-0002 P1-P5)
+    max_requests_per_minute: 180
+  tiingo:                       # plan Starter (ADR-0002 §2.3, P6); margen del 10 % en el limitador
+    max_requests_per_hour: 50
+    max_requests_per_day: 1000
+    max_unique_symbols_per_month: 500
+    reserved_symbols_per_month: 25
+  massive:                      # plan Basic: límite por minuto no publicado (ADR-0002 M1)
+    max_requests_per_minute: 4
+
+# Analista LLM (SPEC §7). Tarifas en USD por 1M de tokens, de https://api-docs.deepseek.com/quick_start/pricing
+# (consultada el 2026-11-13). Se usa la tarifa de HORAS PUNTA y la de "cache miss": la más cara, para que
+# el tope LLM_MONTHLY_BUDGET_USD sea conservador. Las horas valle cuestan la mitad. Revisar si cambian.
+llm:
+  prices:
+    deepseek-flash:
+      input_per_m: 0.30
+      output_per_m: 1.20
+    deepseek-v4-pro:
+      input_per_m: 1.32
+      output_per_m: 3.96
+  fallback:                     # Gemini -> DeepSeek solo con 5xx persistente; un 429 no se reintenta ni cae aquí
+    provider: deepseek
+    base_url: https://api.deepseek.com
+    model: deepseek-flash
+    max_output_tokens: 6000     # el informe ronda 2.000-3.000 tokens; el tope acota el peor caso de coste
+    extra_body:
+      thinking: {type: disabled}  # sin razonamiento: más barato y compatible con el modo JSON
+

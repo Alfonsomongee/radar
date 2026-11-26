@@ -1,0 +1,52 @@
+name: Backfill Tiingo
+
+# Resumable price-history download for the backtest (ADR-0002 §2.3).
+# Each run spends at most the hourly Tiingo budget and stops; state lives in
+# Supabase Storage. Scheduled workflows only run from the default branch, so the
+# code to run is taken from the repository variable BACKFILL_REF (a phase branch).
+# Every 3 hours: the bottleneck is 500 unique symbols/month, not requests, and it
+# keeps the private repo well inside the free Actions minutes.
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backfill-tiingo
+  cancel-in-progress: false
+
+jobs:
+  tiingo:
+    name: Tiingo history
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: pipeline
+    env:
+      TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ vars.BACKFILL_REF || github.ref }}
+      - uses: astral-sh/setup-uv@v10.3.3  # no floating major tag upstream
+        with:
+          enable-cache: true
+          cache-dependency-glob: pipeline/uv.lock
+      - name: Install
+        run: uv sync --locked --python 3.12 --no-dev
+      - name: Download
+        run: uv run --no-dev radar backfill tiingo
+      - name: Notify failure
+        if: failure()
+        run: >
+          uv run --no-dev radar notify test --message
+          "Radar S&P 500: fallo en el backfill de Tiingo (${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"

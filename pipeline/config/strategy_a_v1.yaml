@@ -1,0 +1,182 @@
+# Parámetros canónicos de la Estrategia A — versión A-1.0
+# Fuente de verdad de las REGLAS: docs/STRATEGY.md (mismos IDs).
+# Fuente de verdad de los NÚMEROS: este archivo.
+# Cualquier cambio exige ADR + nueva versión + actualizar la instantánea de
+# tests/fixtures/strategy_params_snapshot.yaml (test_strategy_params_frozen).
+
+version: "A-1.0"
+
+universe:
+  excluded_gics_sectors: [40, 60]        # Financials, Real Estate
+  G1:
+    min_history_sessions: 260
+    min_adv50_usd: 20_000_000
+    share_class_dedupe: max_adv50        # por CIK
+  G2:
+    min_fiscal_years: 5
+    max_days_since_last_filing: 200
+  G3:
+    ebit_ttm_gt: 0
+    cfo_ttm_gt: 0
+  G4:
+    max_net_debt_to_ebitda: 3.5
+    min_interest_coverage: 4.0
+    interest_near_zero_pct_of_revenue: 0.001
+    # ADR-0004 §3: sin gastos financieros (cuenta de resultados ni flujos) y deuda neta/EBITDA <= 1,0
+    # -> la condición de cobertura se da por cumplida
+    no_interest_data_max_net_debt_to_ebitda: 1.0
+  G5:
+    min_piotroski: 4
+  G6:
+    max_diluted_shares_cagr_3y: 0.05
+  G7:
+    beneish_alert: -1.78
+    accruals_sector_percentile: 90        # calculado sobre G1–G2
+  expected_size: [250, 330]
+  calibration_trigger_range: [200, 380]
+
+normalization:
+  N3_winsor_percentiles: [1, 99]
+  N4_mad_scale: 1.4826
+  N4_fallback: population_std_around_median   # si MAD = 0; si std = 0 -> z = 0
+  N7_block_winsorize: false              # los bloques se re-estandarizan sin N3
+  N5_shrinkage_k: 20                      # w = n_s / (n_s + k)
+  N5_sector_normalized: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10]
+  N5_universe_normalized: [F11, F12, F13, F14]
+  N6_clip: 3.0
+  N8_min_available_weight: 0.60
+
+factors:
+  F1:
+    tax_rate_bounds: [0.0, 0.35]
+    tax_rate_fallback: 0.21
+    roic_bounds: [-1.0, 1.0]
+    negative_ic_test: average_ic           # se compara el CI medio (denominador)
+    roic_negative_ic_value: 1.0           # CI <= 0 y NOPAT > 0
+    roic_negative_ic_negative_nopat_value: -1.0   # CI <= 0 y NOPAT <= 0
+    weights: {roic_ttm: 0.6, roic_5y_mean: 0.4}
+    years: 5
+  F2:
+    delta_years: 3
+    weights: {gp_assets: 0.7, delta_gp_assets: 0.3}
+  F3:
+    years: 5
+    weights: {om_ttm: 0.6, neg_om_std_5y: 0.4}
+  F4:
+    cfo_to_ni_cap: 3.0
+    weights: {fcf_assets: 0.5, cfo_to_ni: 0.3, fcf_margin: 0.2}
+  F8:
+    min_computable_conditions: 7
+    scaling_rounding: floor               # F = floor(9 * cumplidas / calculables) si calculables < 9
+  F10:
+    coverage_cap: 50.0
+  F11: {skip_sessions: 21, lookback_sessions: 252}
+  F12: {skip_sessions: 21, lookback_sessions: 126}
+  F13: {window_sessions: 126, annualization: 252}
+  F14: {sma_fast: 50, sma_slow: 200, pullback_value: 0.5}  # pullback_value: ADR-0004 §1
+
+blocks:
+  quality: {F1: 0.35, F2: 0.35, F3: 0.15, F4: 0.15}
+  value: {F5: 0.40, F6: 0.35, F7: 0.25}
+  safety: {F8: 0.40, F9: 0.35, F10: 0.25}
+  momentum: {F11: 0.6, F12: 0.4}
+  trend: {beta: 0.4, r2: 0.2, ma_state: 0.4}
+
+scores:
+  conviction_weights: {quality: 0.30, value: 0.15, safety: 0.10, momentum: 0.30, trend: 0.15}
+  fundamental_weights: {quality: 0.30, value: 0.15, safety: 0.10}   # se divide entre 0.55
+  beneish:
+    intercept: -4.84
+    coefficients: {DSRI: 0.920, GMI: 0.528, AQI: 0.404, SGI: 0.892, DEPI: 0.115, SGAI: -0.172, TATA: 4.679, LVGI: -0.327}
+    alert_threshold: -1.78
+    grey_lower: -2.22
+    penalty_alert: -8
+    penalty_grey: -3
+  ranks:
+    formula: "100*(r-1)/(n-1)"          # r ascendente, 1 = peor
+    ties: average
+    single_member_value: 100
+    na: excluded
+    conviction_na_if_any_block_na: true
+    fundamental_na_if_any_fund_block_na: true
+    open_position_without_rank_counts_as_below_X6: true
+  classification:                         # ConvRank, informativo
+    priority: 90
+    candidate: 80
+    watch: 60
+    neutral: 40
+
+selection:
+  C1: {min_conv_rank: 80, min_conv_rank_defensive: 90}
+  C2: {min_fund_rank: 50}
+  C3: {min_mom_rank: 50}
+  C4: {sma_fast: 50, sma_slow: 200, slope_lookback_sessions: 20}
+
+setup:
+  P1: {d50_range: [-1.5, 0.5]}
+  P2: {lookback_sessions: 20, min_max_d50: 1.5}
+  P3: {rsi_period: 14, lookback_sessions: 5, min_rsi_range: [35, 50]}
+  P4: {short_window: 5, long_window: 50, max_ratio: 0.9}
+
+vetoes:
+  V1: {earnings_lookahead_sessions: 10, unknown_date_days_since_last: 80}
+  V2: {max_r_atr: 3.0, max_r_pct: 0.10}
+  V3: {gap_atr: 2.0, lookback_sessions: 10}
+  V6: {enabled: true, months: 2}
+
+entry:
+  E1: {trigger_atr_buffer: 0.1, high_lookback_sessions: 2}
+  E2: {limit_atr_buffer: 0.5}
+  E3: {validity_sessions: 5}
+
+initial_stop:
+  K1: {low_lookback_sessions: 10, atr_buffer: 0.5}
+  K2: {min_r_atr: 1.5}
+
+indicators:
+  atr_period: 14
+  rsi_period: 14
+  chandelier_atr_period: 22
+
+regime:
+  R1: {sma: 200}
+  R2: {min_history_sessions: 200, min_coverage_warning: 0.95, include_all_sectors: true}
+  R3: {vix_series: VIXCLS, vix3m_series: VXVCLS, smoothing_sessions: 5, aggregation: mean_of_daily_ratios, min_valid_sessions: 3, valid_lookback_sessions: 10, extend_lookback: false, na_means_stress: false}
+  states:
+    STRESS:    {breadth_lt: 0.25, vix_ratio_gt: 1.05, max_positions: 0,  risk_per_trade: 0.0,    gross_exposure: 0.0,  max_new_per_week: 0}
+    DEFENSIVE: {breadth_lt: 0.40,                     max_positions: 6,  risk_per_trade: 0.005,  gross_exposure: 0.50, max_new_per_week: 2}
+    NEUTRAL:   {breadth_gte: 0.40, breadth_lt: 0.60,  max_positions: 9,  risk_per_trade: 0.0075, gross_exposure: 0.75, max_new_per_week: 3}
+    RISK_ON:   {breadth_gte: 0.60,                    max_positions: 12, risk_per_trade: 0.01,   gross_exposure: 1.00, max_new_per_week: 4}
+
+portfolio:
+  M2: {burn_in_weeks: 8, burn_in_max_risk: 0.005}
+  M6: {max_positions_per_sector: 3, max_sector_notional: 0.30}
+  M7: {max_open_risk: 0.08}
+  M8: {corr_window_sessions: 120, max_corr: 0.75, min_common_sessions: 60}  # min_common_sessions: ADR-0004 §9
+  M10: {max_drawdown: 0.15}
+
+exits:
+  X2: {k: 3.0, k_tight: 2.0, extension_d50: 3.0, broker_update_min_atr14: 0.25, stop_never_decreases: true}
+  X3: {breakeven_r: 1.5}
+  X4: {min_r_to_hold: 1.0, sell_fraction: 0.5, unknown_timing_assumption: bmo}
+  X5:
+    max_fund_rank: 30
+    min_triggers: 2
+    roic_drop_pp: 0.05
+    roic_lookback_quarters: 4
+    roic_lookback_basis: fiscal_quarters_as_first_reported
+    fscore_drop: 2
+    accruals_sector_percentile: 90
+  X6: {max_conv_rank: 40, consecutive_weeks: 2}
+  X7: {sma: 200, consecutive_weeks: 2}
+  X8: {time_stop_sessions: 40, time_stop_min_mfe_r: 1.0, requalify_weeks: 52, requalify_repeats: true, requalify_min_conv_rank: 60}  # requalify_repeats: ADR-0004 §7
+
+review:
+  min_closed_signals: 30
+  periodic_months: 6
+  return_horizons_sessions: [21, 63, 126, 252]
+  max_expectancy_r: 0.0                  # en revisión si esperanza < 0 R
+  satellite_drawdown_trigger: M10
+  max_underperformance_vs_spy_eur_12m: 0.10
+  ic_horizon_weeks: 13
+  ic_nonpositive_weeks: 26

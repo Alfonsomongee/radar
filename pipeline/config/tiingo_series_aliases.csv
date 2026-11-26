@@ -1,0 +1,8 @@
+ticker,start,series,reason
+ADS,2013-12-23,BFH,"Alliance Data Systems renamed Bread Financial (2022), same CIK 1101215; Tiingo keeps the whole history under BFH (listing 2001-06-15..today)"
+BBBY,1999-10-01,BBBYQ,"Bed Bath & Beyond; after the 2023 bankruptcy Tiingo lists the history under BBBYQ (1992-06-05..2023-09-29), BBBY is not listed"
+BHGE,1996-01-02,BHI,"Baker Hughes Inc traded as BHI until the GE merger; Tiingo lists BHI 1987-04-06..2017-07-05"
+DXC,1996-01-02,CSC,"Computer Sciences Corp traded as CSC until the 2017 merger into DXC; Tiingo lists CSC 2001-01-02..2017-04-10"
+FTI,2009-06-05,FTI,"FMC Technologies; TechnipFMC kept the FTI listing (Tiingo 2001-06-14..today, 1:1 exchange for FTI holders), so the series is continuous although the CIK changed"
+GPS,1996-01-02,GAP,"The Gap Inc changed its ticker from GPS to GAP (2024), same CIK 39911; Tiingo lists GAP 1987-07-23..today"
+WYND,2006-08-01,WYN,"Wyndham Worldwide traded as WYN until 2018; Tiingo lists WYN 2006-07-19..2018-05-31"

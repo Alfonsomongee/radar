@@ -1,0 +1,62 @@
+{
+ "took": 325,
+ "timed_out": false,
+ "_shards": {
+  "total": 50,
+  "successful": 50,
+  "skipped": 0,
+  "failed": 0
+ },
+ "hits": {
+  "total": {
+   "value": 1,
+   "relation": "eq"
+  },
+  "max_score": 1.8347416,
+  "hits": [
+   {
+    "_index": "edgar_file",
+    "_id": "0000007084-24-000051:adm-20231231.htm",
+    "_score": 1.8347416,
+    "_source": {
+     "ciks": [
+      "0000007084"
+     ],
+     "period_ending": "2023-12-31",
+     "file_num": [
+      "001-00044"
+     ],
+     "display_names": [
+      "Archer-Daniels-Midland Co  (ADM)  (CIK 0000007084)"
+     ],
+     "xsl": null,
+     "sequence": 1,
+     "root_forms": [
+      "10-K"
+     ],
+     "file_date": "2024-11-18",
+     "biz_states": [
+      "IL"
+     ],
+     "sics": [
+      "2070"
+     ],
+     "form": "10-K/A",
+     "adsh": "0000007084-24-000051",
+     "film_num": [
+      "241471408"
+     ],
+     "biz_locations": [
+      "Chicago, IL"
+     ],
+     "file_type": "10-K/A",
+     "file_description": "10-K/A",
+     "inc_states": [
+      "DE"
+     ],
+     "items": []
+    }
+   }
+  ]
+ }
+}

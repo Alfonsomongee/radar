@@ -1,0 +1,327 @@
+cik,gics_sector,source,sic,name
+0000002488,Information Technology,current_gics,,
+0000004281,Industrials,current_gics,,
+0000004447,Energy,sic,2911,HESS CORP
+0000005513,Financials,sic,6321,Unum Group
+0000006201,Industrials,sic,4512,American Airlines Group Inc.
+0000007332,Energy,sic,1311,SOUTHWESTERN ENERGY CO
+0000008868,Consumer Staples,sic,2844,AVON PRODUCTS INC
+0000009389,Materials,current_gics,,
+0000009892,Health Care,sic,3841,BARD C R INC /NJ/
+0000011199,Materials,sic,2670,"Amcor Flexibles North America, Inc."
+0000012208,Health Care,manual,,Bio-Rad
+0000012659,Consumer Discretionary,sic,7200,H&R BLOCK INC
+0000016732,Consumer Staples,sic,2000,CAMPBELL'S Co
+0000018926,Communication Services,sic,4813,"Lumen Technologies, Inc."
+0000020520,Communication Services,sic,4813,"Frontier Communications Parent, Inc."
+0000023082,Information Technology,manual,,Computer Sciences
+0000023217,Consumer Staples,sic,2000,CONAGRA BRANDS INC.
+0000023666,Consumer Staples,sic,2000,Hillshire Brands Co
+0000024545,Consumer Staples,sic,2082,MOLSON COORS BEVERAGE CO
+0000028412,Financials,sic,6021,COMERICA INC
+0000029669,Industrials,manual,,RR Donnelley
+0000029915,Materials,sic,2821,DOW CHEMICAL CO /DE/
+0000030554,Materials,sic,2820,"EIDP, Inc."
+0000030625,Industrials,sic,3561,FLOWSERVE CORP
+0000031791,Health Care,current_gics,,
+0000033213,Energy,current_gics,,
+0000034408,Consumer Staples,manual,,Family Dollar
+0000036966,Financials,sic,6021,FIRST HORIZON CORP
+0000037785,Materials,sic,2800,FMC CORP
+0000038074,Health Care,sic,2834,"Forest Laboratories, LLC"
+0000039899,Communication Services,sic,4833,TEGNA INC
+0000039911,Consumer Discretionary,sic,5651,GAP INC
+0000042542,Industrials,sic,3760,GOODRICH CORP
+0000042582,Consumer Discretionary,sic,3011,GOODYEAR TIRE & RUBBER CO /OH/
+0000046640,Consumer Staples,sic,2030,Kraft Heinz Foods Co
+0000046765,Energy,sic,1381,"Helmerich & Payne, Inc."
+0000048039,Energy,sic,2911,HollyFrontier Corp
+0000050104,Energy,sic,2911,ANDEAVOR LLC
+0000051644,Communication Services,sic,7311,"INTERPUBLIC GROUP OF COMPANIES, INC."
+0000052988,Industrials,current_gics,,
+0000054480,Industrials,sic,4011,KANSAS CITY SOUTHERN
+0000055067,Consumer Staples,sic,2040,KELLANOVA
+0000058492,Consumer Discretionary,sic,2510,LEGGETT & PLATT INC
+0000059558,Financials,sic,6311,LINCOLN NATIONAL CORP
+0000062709,Financials,current_gics,,
+0000063276,Consumer Discretionary,sic,3942,MATTEL INC /DE/
+0000067472,Information Technology,sic,3678,MOLEX INC
+0000070318,Health Care,sic,8062,TENET HEALTHCARE CORP
+0000072207,Energy,sic,1311,NOBLE ENERGY INC
+0000072333,Consumer Discretionary,sic,5651,NORDSTROM INC
+0000075829,Industrials,sic,3569,PALL CORP
+0000078239,Consumer Discretionary,sic,2320,PVH CORP. /DE/
+0000078814,Information Technology,sic,3579,PITNEY BOWES INC /DE/
+0000079958,Materials,sic,3320,PRECISION CASTPARTS CORP
+0000085408,Energy,sic,1381,ROWAN COMPANIES PLC
+0000085961,Consumer Discretionary,sic,7510,RYDER SYSTEM INC
+0000086144,Consumer Staples,sic,5411,SAFEWAY INC
+0000090185,Materials,manual,,Sigma-Aldrich
+0000092230,Financials,current_gics,,
+0000095304,Energy,sic,2911,SUNOCO INC
+0000095521,Consumer Staples,manual,,Supervalu
+0000096223,Financials,sic,6211,Jefferies Financial Group Inc.
+0000096943,Health Care,sic,3841,TELEFLEX INC
+0000097210,Information Technology,current_gics,,
+0000098246,Consumer Discretionary,manual,,Tiffany
+0000101778,Energy,sic,1311,MARATHON OIL CORP
+0000101829,Industrials,current_gics,,
+0000101830,Communication Services,sic,4813,SPRINT LLC
+0000103379,Consumer Discretionary,sic,2320,V F CORP
+0000104889,Consumer Discretionary,sic,8200,Graham Holdings Co
+0000106640,Consumer Discretionary,sic,3630,WHIRLPOOL CORP /DE/
+0000109380,Financials,sic,6021,"ZIONS BANCORPORATION, NATIONAL ASSOCIATION /UT/"
+0000202058,Industrials,current_gics,,
+0000203077,Health Care,sic,3845,"ST JUDE MEDICAL, LLC"
+0000203527,Health Care,sic,3845,VARIAN MEDICAL SYSTEMS INC
+0000314808,Energy,sic,1381,Valaris Ltd
+0000315213,Industrials,sic,7363,ROBERT HALF INC.
+0000315852,Energy,sic,1311,RANGE RESOURCES CORP
+0000316206,Consumer Discretionary,sic,7011,"STARWOOD HOTELS & RESORTS WORLDWIDE, LLC"
+0000320335,Financials,current_gics,,
+0000350563,Utilities,sic,4911,TECO ENERGY INC
+0000350698,Consumer Discretionary,sic,5500,"AUTONATION, INC."
+0000353944,Consumer Discretionary,sic,3990,INTERNATIONAL GAME TECHNOLOGY
+0000354908,Industrials,sic,3812,"Teledyne FLIR, LLC"
+0000356028,Information Technology,manual,,CA
+0000701985,Consumer Discretionary,manual,,Bath & Body Works / L Brands
+0000703360,Information Technology,sic,3674,LSI CORP
+0000704051,Financials,sic,6282,"LEGG MASON, INC."
+0000712515,Communication Services,manual,,Electronic Arts
+0000717423,Energy,sic,1311,MURPHY OIL CORP
+0000718877,Communication Services,manual,,Activision Blizzard
+0000719739,Financials,sic,6022,SVB FINANCIAL GROUP
+0000721683,Financials,manual,,Total System Services
+0000730464,Consumer Discretionary,sic,8200,Covista Inc.
+0000743316,Information Technology,sic,3674,MAXIM INTEGRATED PRODUCTS INC
+0000743988,Information Technology,sic,3674,XILINX INC
+0000750556,Financials,sic,6021,SUNTRUST BANKS INC
+0000754737,Utilities,sic,4931,SCANA CORP
+0000764065,Materials,sic,1000,CLEVELAND-CLIFFS INC.
+0000765880,Real Estate,current_gics,,
+0000766421,Industrials,sic,4512,"ALASKA AIR GROUP, INC."
+0000768251,Information Technology,sic,3674,ALTERA CORP
+0000768835,Consumer Discretionary,manual,,Big Lots
+0000773910,Energy,sic,1311,ANADARKO PETROLEUM CORP
+0000783280,Real Estate,sic,6798,DUKE REALTY CORP
+0000789073,Consumer Staples,sic,2080,Beam Suntory Inc.
+0000790070,Information Technology,sic,3572,EMC CORP
+0000791519,Consumer Discretionary,manual,,Staples
+0000791907,Information Technology,sic,3674,LINEAR TECHNOLOGY CORP /CA/
+0000793952,Consumer Discretionary,sic,3751,"HARLEY-DAVIDSON, INC."
+0000794323,Communication Services,sic,4813,"Level 3 Parent, LLC"
+0000794367,Consumer Discretionary,manual,,Macy's
+0000798354,Financials,current_gics,,
+0000800459,Consumer Discretionary,sic,3651,HARMAN INTERNATIONAL INDUSTRIES INC /DE/
+0000801898,Industrials,sic,3532,JOY GLOBAL INC
+0000804212,Materials,manual,,Airgas
+0000804753,Health Care,manual,,Cerner
+0000808362,Industrials,sic,3533,Baker Hughes Holdings LLC
+0000812074,Materials,sic,3221,"O-I Glass, Inc. /DE/"
+0000813828,Communication Services,sic,4833,Paramount Global
+0000814453,Materials,sic,3089,NEWELL BRANDS INC.
+0000815094,Health Care,sic,3841,ABIOMED INC
+0000816284,Health Care,sic,2834,CELGENE CORP /DE/
+0000816761,Information Technology,manual,,Teradata
+0000818479,Health Care,sic,3843,DENTSPLY SIRONA Inc.
+0000826083,Information Technology,sic,3571,DELL INC
+0000832988,Consumer Discretionary,manual,,Signet
+0000835729,Information Technology,manual,,BMC Software
+0000836106,Industrials,sic,3559,NOVELLUS SYSTEMS INC
+0000849213,Real Estate,sic,6798,PLUM CREEK TIMBER CO INC
+0000849399,Information Technology,current_gics,,
+0000850209,Consumer Discretionary,sic,5661,"FOOT LOCKER, INC."
+0000850693,Health Care,sic,2834,ALLERGAN INC
+0000851968,Consumer Discretionary,sic,2273,MOHAWK INDUSTRIES INC
+0000858470,Energy,sic,1311,Coterra Energy Inc.
+0000859014,Information Technology,manual,,Compuware
+0000859737,Health Care,sic,3844,HOLOGIC INC
+0000861878,Industrials,sic,4955,STERICYCLE INC
+0000863157,Consumer Discretionary,manual,,PetSmart
+0000865436,Consumer Staples,sic,5411,WHOLE FOODS MARKET INC
+0000875159,Financials,sic,6331,XL GROUP LTD
+0000877890,Information Technology,manual,,Citrix
+0000883569,Consumer Discretionary,manual,,Fossil
+0000884905,Materials,sic,2810,LINDE INC
+0000885639,Consumer Discretionary,manual,,Kohl's
+0000886158,Consumer Discretionary,sic,5700,"20230930-DK-Butterfly-1, Inc."
+0000891024,Health Care,manual,,Patterson Companies
+0000891103,Communication Services,manual,,Match Group
+0000895126,Energy,current_gics,,
+0000898293,Information Technology,current_gics,,
+0000899689,Real Estate,sic,6798,VORNADO REALTY TRUST
+0000899866,Health Care,sic,2834,"ALEXION PHARMACEUTICALS, INC."
+0000906107,Real Estate,current_gics,,
+0000906709,Health Care,sic,2834,NEKTAR THERAPEUTICS
+0000908255,Consumer Discretionary,sic,3714,BORGWARNER INC
+0000909954,Consumer Staples,sic,2090,"KEURIG GREEN MOUNTAIN, INC."
+0000912093,Information Technology,sic,3674,VIAVI SOLUTIONS INC.
+0000912242,Real Estate,sic,6798,MACERICH CO
+0000912615,Consumer Discretionary,sic,5651,URBAN OUTFITTERS INC
+0000912750,Energy,sic,1311,NEWFIELD EXPLORATION CO /DE/
+0000915389,Materials,sic,2821,EASTMAN CHEMICAL CO
+0000915912,Real Estate,sic,6798,AVALONBAY COMMUNITIES INC
+0000916863,Utilities,sic,4931,"INTEGRYS HOLDING, INC."
+0000921738,Consumer Discretionary,sic,7011,"PENN Entertainment, Inc."
+0000921847,Financials,sic,6036,HUDSON CITY BANCORP INC
+0000922864,Real Estate,sic,6798,APARTMENT INVESTMENT & MANAGEMENT CO
+0000929887,Consumer Discretionary,sic,8200,APOLLO EDUCATION GROUP INC
+0000931336,Consumer Staples,sic,2020,DEAN FOODS CO
+0000941548,Industrials,sic,3533,CAMERON INTERNATIONAL CORP
+0000945764,Energy,sic,1311,DENBURY INC
+0000945841,Consumer Discretionary,manual,,Pool Corp
+0000949039,Energy,sic,1381,"DIAMOND OFFSHORE DRILLING, INC."
+0001000180,Information Technology,sic,3572,SANDISK CORP
+0001001082,Communication Services,sic,4841,DISH Network CORP
+0001001288,Information Technology,sic,3570,LEXMARK INTERNATIONAL INC /KY/
+0001004155,Utilities,sic,4924,SOUTHERN CO GAS
+0001004434,Financials,sic,6282,"AFFILIATED MANAGERS GROUP, INC."
+0001004440,Utilities,sic,4911,CONSTELLATION ENERGY GROUP INC
+0001004980,Utilities,current_gics,,
+0001011006,Communication Services,manual,,Altaba / Yahoo while a member
+0001011657,Materials,sic,3341,TITANIUM METALS CORP
+0001012100,Materials,sic,2820,SEALED AIR CORP/DE
+0001013462,Information Technology,manual,,Ansys
+0001015780,Financials,sic,6035,E TRADE FINANCIAL CORP
+0001018840,Consumer Discretionary,sic,5651,ABERCROMBIE & FITCH CO /DE/
+0001018963,Materials,sic,3317,ATI INC
+0001021860,Industrials,sic,3533,NOV Inc.
+0001024305,Consumer Staples,sic,2844,COTY INC.
+0001032033,Financials,sic,6141,SLM Corp
+0001038357,Energy,sic,1311,PIONEER NATURAL RESOURCES CO
+0001039101,Information Technology,sic,3663,"L3 TECHNOLOGIES, INC."
+0001040971,Real Estate,sic,6798,SL GREEN REALTY CORP
+0001043604,Information Technology,sic,3576,JUNIPER NETWORKS INC
+0001047122,Industrials,sic,3812,RAYTHEON CO/
+0001053112,Communication Services,sic,4841,CABLEVISION SYSTEMS CORP /NY
+0001054374,Information Technology,sic,3674,BROADCOM CORP
+0001054833,Financials,sic,6324,COVENTRY HEALTH CARE INC
+0001056288,Financials,sic,6282,"FEDERATED HERMES, INC."
+0001064728,Energy,sic,1221,PEABODY ENERGY CORP
+0001065696,Consumer Discretionary,manual,,LKQ
+0001066107,Utilities,sic,4922,EL PASO LLC
+0001070412,Energy,sic,1311,CNX Resources Corp
+0001073431,Health Care,sic,2836,Life Technologies Corp
+0001087423,Information Technology,manual,,Red Hat
+0001094093,Utilities,sic,4911,PROGRESS ENERGY INC
+0001095073,Financials,current_gics,,
+0001101215,Financials,sic,6141,"BREAD FINANCIAL HOLDINGS, INC."
+0001105705,Communication Services,sic,4841,"WARNER MEDIA, LLC"
+0001108827,Energy,sic,1311,"QEP RESOURCES, INC."
+0001110783,Materials,sic,2870,MONSANTO CO /NEW/
+0001110803,Health Care,current_gics,,
+0001111928,Information Technology,sic,3674,IPG PHOTONICS CORP
+0001115222,Industrials,sic,7320,DUN & BRADSTREET CORP/NW
+0001122304,Financials,sic,6324,AETNA INC /PA/
+0001124198,Industrials,sic,1600,FLUOR CORP
+0001132979,Financials,manual,,First Republic Bank
+0001135152,Industrials,sic,3533,FMC TECHNOLOGIES INC
+0001135971,Utilities,sic,4931,PEPCO HOLDINGS LLC
+0001137411,Industrials,sic,3728,ROCKWELL COLLINS INC
+0001140536,Financials,current_gics,,
+0001140859,Health Care,current_gics,,
+0001141982,Information Technology,sic,3670,Cooper Industries plc
+0001144215,Industrials,sic,3640,ACUITY INC. (DE)
+0001156039,Health Care,current_gics,,
+0001158449,Consumer Discretionary,sic,5531,ADVANCE AUTO PARTS INC
+0001159297,Materials,sic,2621,MEADWESTVACO Corp
+0001163302,Materials,sic,3312,UNITED STATES STEEL CORP
+0001163739,Energy,sic,1381,NABORS INDUSTRIES LTD
+0001166126,Consumer Discretionary,manual,,J. C. Penney
+0001166691,Communication Services,current_gics,,
+0001168054,Energy,sic,1311,CIMAREX ENERGY CO
+0001170010,Consumer Discretionary,sic,5500,CARMAX INC
+0001170650,Health Care,manual,,Medco
+0001175454,Financials,current_gics,,
+0001179929,Financials,sic,6324,"MOLINA HEALTHCARE, INC."
+0001274057,Health Care,sic,2834,HOSPIRA INC
+0001274494,Information Technology,current_gics,,
+0001275283,Consumer Staples,sic,2111,REYNOLDS AMERICAN INC
+0001276520,Financials,sic,6311,GENWORTH FINANCIAL INC
+0001278021,Financials,sic,6211,MARKETAXESS HOLDINGS INC
+0001279363,Financials,sic,6324,"WELLCARE HEALTH PLANS, INC."
+0001282266,Communication Services,sic,4813,"WINDSTREAM HOLDINGS, INC."
+0001283699,Communication Services,current_gics,,
+0001288784,Financials,sic,6022,Signature Bank Corp
+0001301063,Energy,sic,1221,"Alpha Natural Resources, Inc."
+0001306830,Materials,sic,2820,Celanese Corp
+0001308161,Communication Services,sic,4841,"TWENTY-FIRST CENTURY FOX, INC."
+0001310067,Consumer Discretionary,manual,,Sears Holdings
+0001316835,Consumer Discretionary,sic,5211,"Builders FirstSource, Inc."
+0001326380,Consumer Discretionary,sic,5734,GameStop Corp.
+0001326801,Communication Services,current_gics,,
+0001336917,Consumer Discretionary,sic,2300,"Under Armour, Inc."
+0001336920,Industrials,current_gics,,
+0001339947,Communication Services,sic,4841,Viacom Inc.
+0001352010,Information Technology,manual,,EPAM
+0001358071,Energy,sic,1311,CONCHO RESOURCES INC
+0001359841,Consumer Discretionary,sic,5600,Hanesbrands Inc.
+0001361658,Consumer Discretionary,sic,7011,Travel & Leisure Co.
+0001365135,Financials,manual,,Western Union
+0001368007,Financials,sic,6200,NYSE Euronext
+0001370637,Consumer Discretionary,manual,,Etsy
+0001373835,Utilities,sic,4923,Spectra Energy Corp.
+0001377013,Communication Services,sic,4841,"SPECTRUM MANAGEMENT HOLDING COMPANY, LLC"
+0001378946,Financials,sic,6035,"People's United Financial, Inc."
+0001385187,Health Care,sic,3841,Covidien plc
+0001390777,Financials,current_gics,,
+0001393612,Financials,sic,6141,Discover Financial Services
+0001415404,Communication Services,current_gics,,
+0001418091,Communication Services,manual,,Twitter
+0001418135,Consumer Staples,current_gics,,
+0001419612,Information Technology,sic,3674,"SOLAREDGE TECHNOLOGIES, INC."
+0001424847,Consumer Staples,sic,2111,"LORILLARD, LLC"
+0001430602,Communication Services,sic,4841,"Scripps Networks Interactive, Inc."
+0001437107,Communication Services,sic,4841,"Warner Bros. Discovery, Inc."
+0001451505,Energy,sic,1381,Transocean Ltd.
+0001452575,Consumer Staples,sic,2000,Mead Johnson Nutrition Co
+0001457543,Health Care,sic,3841,CAREFUSION Corp
+0001458891,Energy,sic,1381,Noble Corp
+0001463101,Information Technology,sic,3674,"Enphase Energy, Inc."
+0001465112,Communication Services,sic,4899,DIRECTV
+0001466258,Industrials,current_gics,,
+0001491675,Consumer Staples,sic,2086,"COCA-COLA EUROPEAN PARTNERS US, LLC"
+0001492633,Industrials,manual,,Nielsen
+0001495569,Information Technology,sic,3663,"Motorola Mobility Holdings, Inc"
+0001496048,Real Estate,sic,6798,Brookfield Property REIT Inc.
+0001518832,Energy,sic,1311,"WPX ENERGY, INC."
+0001519751,Materials,sic,2430,"Fortune Brands Innovations, Inc."
+0001526520,Communication Services,manual,,TripAdvisor
+0001530721,Consumer Discretionary,sic,3100,Capri Holdings Ltd
+0001532063,Health Care,manual,,Express Scripts
+0001545158,Consumer Staples,sic,2000,"Kraft Foods Group, Inc."
+0001546640,Industrials,sic,7381,ADT Corp
+0001567892,Health Care,sic,2834,Keenova Therapeutics plc
+0001578845,Health Care,sic,2834,Allergan plc
+0001585364,Health Care,sic,2834,PERRIGO Co plc
+0001590895,Consumer Discretionary,sic,7011,"Caesars Entertainment, Inc."
+0001590955,Information Technology,manual_verify,,Paycom
+0001593034,Health Care,sic,2834,Endo International plc
+0001593538,Financials,sic,6211,Navient LLC
+0001596783,Health Care,sic,2834,"Catalent, Inc."
+0001598014,Industrials,manual,,IHS Markit
+0001604778,Information Technology,sic,3674,"Qorvo, Inc."
+0001618921,Consumer Staples,manual,,Walgreens Boots Alliance
+0001620546,Health Care,sic,2834,Baxalta Inc
+0001623613,Health Care,sic,2834,Mylan II B.V.
+0001629995,Utilities,sic,4922,"Columbia Pipeline Group, Inc."
+0001646383,Information Technology,manual,,CSRA
+0001650132,Real Estate,sic,6798,"Four Corners Property Trust, Inc."
+0001666700,Industrials,current_gics,,
+0001671933,Information Technology,manual_verify,,The Trade Desk
+0001678531,Health Care,sic,8011,Envision Healthcare Corp
+0001679273,Consumer Staples,sic,2030,"Lamb Weston Holdings, Inc."
+0001681459,Industrials,sic,3533,TechnipFMC plc
+0001685040,Financials,sic,6311,"Brighthouse Financial, Inc."
+0001688568,Information Technology,manual,,DXC Technology
+0001701605,Energy,current_gics,,
+0001725057,Industrials,manual_verify,,Dayforce / Ceridian
+0001732845,Materials,sic,2650,WestRock Co
+0001755672,Consumer Staples,sic,0100,"Corteva, Inc."
+0001770450,Information Technology,sic,3577,Xerox Holdings Corp
+0001786842,Information Technology,manual,,Vontier
+0001821825,Health Care,sic,2834,Organon & Co.
+0001944048,Consumer Staples,sic,2844,Kenvue Inc.
+0002011286,Industrials,manual,,Amentum
+0002041610,Communication Services,current_gics,,
+0002064953,Materials,sic,2800,Solstice Advanced Materials Inc.

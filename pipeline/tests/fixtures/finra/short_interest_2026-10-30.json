@@ -1,0 +1,30 @@
+[
+ {
+  "symbolCode": "AAPL",
+  "daysToCoverQuantity": 3.36,
+  "averageDailyVolumeQuantity": 43085075,
+  "currentShortPositionQuantity": 144791472,
+  "settlementDate": "2026-10-30"
+ },
+ {
+  "symbolCode": "BFB",
+  "daysToCoverQuantity": 12.99,
+  "averageDailyVolumeQuantity": 2321334,
+  "currentShortPositionQuantity": 30149091,
+  "settlementDate": "2026-10-30"
+ },
+ {
+  "symbolCode": "BRKB",
+  "daysToCoverQuantity": 3.42,
+  "averageDailyVolumeQuantity": 4459554,
+  "currentShortPositionQuantity": 15232424,
+  "settlementDate": "2026-10-30"
+ },
+ {
+  "symbolCode": "MSFT",
+  "daysToCoverQuantity": 2.73,
+  "averageDailyVolumeQuantity": 22292201,
+  "currentShortPositionQuantity": 60941334,
+  "settlementDate": "2026-10-30"
+ }
+]

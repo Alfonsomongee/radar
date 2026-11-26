@@ -1,0 +1,53 @@
+name: Daily run
+
+# SPEC §4.3: Tuesday-Saturday 05:30 UTC, after the US close. Prices of the tickers with
+# a pending signal or an open position + SPY + sector ETFs + EURUSD, signal state
+# machine, outcomes and Telegram alerts. Also keeps the Supabase project active.
+
+on:
+  schedule:
+    - cron: "30 5 * * 2-6"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: radar-pipeline
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    name: Daily
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: pipeline
+    env:
+      ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+      ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+      MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ vars.PIPELINE_REF || github.ref }}
+      - uses: astral-sh/setup-uv@v10.3.3  # no floating major tag upstream
+        with:
+          enable-cache: true
+          cache-dependency-glob: pipeline/uv.lock
+      - name: Install
+        run: uv sync --locked --python 3.12 --no-dev
+      - name: Daily ledger and alerts
+        run: uv run --no-dev radar run daily
+      - name: Notify failure
+        if: failure()
+        run: >
+          uv run --no-dev radar notify test --message
+          "Radar S&P 500: fallo en la ejecución diaria (${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"

@@ -1,0 +1,10 @@
+ticker,tiingo_name,reason
+CNX,CNX Resources Corp,"CONSOL Energy Inc renamed CNX Resources (Nov 2017), same CIK 1070412; index interval ends 2016-03-03, before the coal spin-off"
+CPB,Campbell Soup Company,"Campbell Soup Company renamed The Campbell's Company (Nov 2024), same CIK 16732"
+DISCK,Warner Bros. Discovery Inc - Series C,"Discovery Inc Series C (DISCK), same CIK 1437107; Tiingo labels the old DISCK listing with the successor's name"
+GGP,General Growth Properties Inc,"General Growth Properties Inc renamed GGP Inc (2017), same CIK 1496048"
+LH,Laboratory Corp Of America Holdings,"Laboratory Corp of America Holdings renamed Labcorp Holdings (2024), same company"
+LOW,Lowe`s Cos. Inc,"Lowe's Companies Inc; Tiingo writes the apostrophe as a backtick"
+OI,O-I Glass Inc,"Owens-Illinois Inc renamed O-I Glass (Dec 2019), same listed security"
+SLB,SLB,"Schlumberger Ltd renamed SLB (Oct 2022), same CIK 87347"
+VFC,VF Corp,"V.F. Corporation, abbreviated name"

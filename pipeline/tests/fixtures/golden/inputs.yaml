@@ -1,0 +1,872 @@
+AAPL:
+  as_of: '2026-11-11'
+  tenk: 0000320193-26-000026
+  tenk_prior: 0000320193-25-000079
+  fy0_end: '2026-09-26'
+  fy1_end: '2025-09-27'
+  fy2_end: '2024-09-28'
+  fy0:
+    revenue:
+      value: 478834000000.0
+      tag: RevenueFromContractWithCustomerExcludingAssessedTax
+    cost_of_revenue:
+      value: 245232000000.0
+      tag: CostOfGoodsAndServicesSold
+    operating_income:
+      value: 158063000000.0
+      tag: OperatingIncomeLoss
+    costs_and_expenses: null
+    interest_expense: null
+    interest_paid: null
+    pretax_income:
+      value: 159237000000.0
+      tag: IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest
+    income_tax:
+      value: 27062000000.0
+      tag: IncomeTaxExpenseBenefit
+    net_income:
+      value: 132175000000.0
+      tag: NetIncomeLoss
+    depreciation:
+      value: 13423000000.0
+      tag: DepreciationDepletionAndAmortization
+    cfo:
+      value: 145097000000.0
+      tag: NetCashProvidedByUsedInOperatingActivities
+    capex:
+      value: 9041000000.0
+      tag: PaymentsToAcquirePropertyPlantAndEquipment
+    dividends_paid:
+      value: 15721000000.0
+      tag: PaymentsOfDividends
+    share_repurchases:
+      value: 86390000000.0
+      tag: PaymentsForRepurchaseOfCommonStock
+    share_issuance: null
+  fy1:
+    revenue:
+      value: 416161000000.0
+      tag: RevenueFromContractWithCustomerExcludingAssessedTax
+    cost_of_revenue:
+      value: 220960000000.0
+      tag: CostOfGoodsAndServicesSold
+    operating_income:
+      value: 133050000000.0
+      tag: OperatingIncomeLoss
+    costs_and_expenses: null
+    interest_expense: null
+    interest_paid: null
+    pretax_income:
+      value: 132729000000.0
+      tag: IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest
+    income_tax:
+      value: 20719000000.0
+      tag: IncomeTaxExpenseBenefit
+    net_income:
+      value: 112010000000.0
+      tag: NetIncomeLoss
+    depreciation:
+      value: 11698000000.0
+      tag: DepreciationDepletionAndAmortization
+    cfo:
+      value: 111482000000.0
+      tag: NetCashProvidedByUsedInOperatingActivities
+    capex:
+      value: 12715000000.0
+      tag: PaymentsToAcquirePropertyPlantAndEquipment
+    dividends_paid:
+      value: 15421000000.0
+      tag: PaymentsOfDividends
+    share_repurchases:
+      value: 90711000000.0
+      tag: PaymentsForRepurchaseOfCommonStock
+    share_issuance: null
+  bal0:
+    cash_and_equivalents:
+      value: 36305000000.0
+      tag: CashAndCashEquivalentsAtCarryingValue
+    short_term_investments:
+      value: 20417000000.0
+      tag: MarketableSecuritiesCurrent
+    current_assets:
+      value: 173857000000.0
+      tag: AssetsCurrent
+    total_assets:
+      value: 404548000000.0
+      tag: Assets
+    current_liabilities:
+      value: 169915000000.0
+      tag: LiabilitiesCurrent
+    total_liabilities:
+      value: 292455000000.0
+      tag: Liabilities
+    long_term_debt_noncurrent:
+      value: 68208000000.0
+      tag: LongTermDebtNoncurrent
+    long_term_debt_total:
+      value: 78114000000.0
+      tag: LongTermDebt
+    long_term_debt_current:
+      value: 9906000000.0
+      tag: LongTermDebtCurrent
+    short_term_borrowings: null
+    commercial_paper:
+      value: 1997000000.0
+      tag: CommercialPaper
+    debt_current: null
+    total_equity:
+      value: 112093000000.0
+      tag: StockholdersEquity
+    minority_interest: null
+    preferred_equity: null
+    shares_outstanding:
+      value: 14532259000.0
+      tag: CommonStockSharesOutstanding
+  bal1:
+    cash_and_equivalents:
+      value: 35934000000.0
+      tag: CashAndCashEquivalentsAtCarryingValue
+    short_term_investments:
+      value: 18763000000.0
+      tag: MarketableSecuritiesCurrent
+    current_assets:
+      value: 147957000000.0
+      tag: AssetsCurrent
+    total_assets:
+      value: 359241000000.0
+      tag: Assets
+    current_liabilities:
+      value: 165631000000.0
+      tag: LiabilitiesCurrent
+    total_liabilities:
+      value: 285508000000.0
+      tag: Liabilities
+    long_term_debt_noncurrent:
+      value: 78328000000.0
+      tag: LongTermDebtNoncurrent
+    long_term_debt_total:
+      value: 90678000000.0
+      tag: LongTermDebt
+    long_term_debt_current:
+      value: 12350000000.0
+      tag: LongTermDebtCurrent
+    short_term_borrowings: null
+    commercial_paper:
+      value: 7979000000.0
+      tag: CommercialPaper
+    debt_current: null
+    total_equity:
+      value: 73733000000.0
+      tag: StockholdersEquity
+    minority_interest: null
+    preferred_equity: null
+    shares_outstanding:
+      value: 14773260000.0
+      tag: CommonStockSharesOutstanding
+  bal2:
+    total_assets:
+      value: 364980000000.0
+      tag: Assets
+  cover_shares:
+    value: 14532182000.0
+    date: '2026-10-23'
+MSFT:
+  as_of: '2026-08-14'
+  tenk: 0001193125-26-323660
+  tenk_prior: 0000950170-25-100235
+  fy0_end: '2026-06-30'
+  fy1_end: '2025-06-30'
+  fy2_end: '2024-06-30'
+  fy0:
+    revenue:
+      value: 331839000000.0
+      tag: RevenueFromContractWithCustomerExcludingAssessedTax
+    cost_of_revenue:
+      value: 106374000000.0
+      tag: CostOfGoodsAndServicesSold
+    operating_income:
+      value: 155237000000.0
+      tag: OperatingIncomeLoss
+    costs_and_expenses: null
+    interest_expense:
+      value: 3051000000.0
+      tag: InterestExpenseNonoperating
+    interest_paid:
+      value: 1500000000.0
+      tag: InterestPaid
+    pretax_income:
+      value: 165934000000.0
+      tag: IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest
+    income_tax:
+      value: 32185000000.0
+      tag: IncomeTaxExpenseBenefit
+    net_income:
+      value: 133749000000.0
+      tag: NetIncomeLoss
+    depreciation:
+      value: 34300000000.0
+      tag: Depreciation
+    cfo:
+      value: 182935000000.0
+      tag: NetCashProvidedByUsedInOperatingActivities
+    capex:
+      value: 115948000000.0
+      tag: PaymentsToAcquirePropertyPlantAndEquipment
+    dividends_paid:
+      value: 26445000000.0
+      tag: PaymentsOfDividendsCommonStock
+    share_repurchases:
+      value: 22271000000.0
+      tag: PaymentsForRepurchaseOfCommonStock
+    share_issuance:
+      value: 2009000000.0
+      tag: ProceedsFromIssuanceOfCommonStock
+  fy1:
+    revenue:
+      value: 281724000000.0
+      tag: RevenueFromContractWithCustomerExcludingAssessedTax
+    cost_of_revenue:
+      value: 87831000000.0
+      tag: CostOfGoodsAndServicesSold
+    operating_income:
+      value: 128528000000.0
+      tag: OperatingIncomeLoss
+    costs_and_expenses: null
+    interest_expense:
+      value: 2385000000.0
+      tag: InterestExpenseNonoperating
+    interest_paid:
+      value: 1600000000.0
+      tag: InterestPaid
+    pretax_income:
+      value: 123627000000.0
+      tag: IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest
+    income_tax:
+      value: 21795000000.0
+      tag: IncomeTaxExpenseBenefit
+    net_income:
+      value: 101832000000.0
+      tag: NetIncomeLoss
+    depreciation:
+      value: 22000000000.0
+      tag: Depreciation
+    cfo:
+      value: 136162000000.0
+      tag: NetCashProvidedByUsedInOperatingActivities
+    capex:
+      value: 64551000000.0
+      tag: PaymentsToAcquirePropertyPlantAndEquipment
+    dividends_paid:
+      value: 24082000000.0
+      tag: PaymentsOfDividendsCommonStock
+    share_repurchases:
+      value: 18420000000.0
+      tag: PaymentsForRepurchaseOfCommonStock
+    share_issuance:
+      value: 2056000000.0
+      tag: ProceedsFromIssuanceOfCommonStock
+  bal0:
+    cash_and_equivalents:
+      value: 20935000000.0
+      tag: CashAndCashEquivalentsAtCarryingValue
+    short_term_investments:
+      value: 55908000000.0
+      tag: ShortTermInvestments
+    current_assets:
+      value: 207710000000.0
+      tag: AssetsCurrent
+    total_assets:
+      value: 758376000000.0
+      tag: Assets
+    current_liabilities:
+      value: 168825000000.0
+      tag: LiabilitiesCurrent
+    total_liabilities:
+      value: 315989000000.0
+      tag: Liabilities
+    long_term_debt_noncurrent:
+      value: 31067000000.0
+      tag: LongTermDebtNoncurrent
+    long_term_debt_total:
+      value: 40294000000.0
+      tag: LongTermDebt
+    long_term_debt_current:
+      value: 9227000000.0
+      tag: LongTermDebtCurrent
+    short_term_borrowings: null
+    commercial_paper: null
+    debt_current: null
+    total_equity:
+      value: 442387000000.0
+      tag: StockholdersEquity
+    minority_interest: null
+    preferred_equity: null
+    shares_outstanding:
+      value: 7427000000.0
+      tag: CommonStockSharesOutstanding
+  bal1:
+    cash_and_equivalents:
+      value: 30242000000.0
+      tag: CashAndCashEquivalentsAtCarryingValue
+    short_term_investments:
+      value: 64323000000.0
+      tag: ShortTermInvestments
+    current_assets:
+      value: 191131000000.0
+      tag: AssetsCurrent
+    total_assets:
+      value: 619003000000.0
+      tag: Assets
+    current_liabilities:
+      value: 141218000000.0
+      tag: LiabilitiesCurrent
+    total_liabilities:
+      value: 275524000000.0
+      tag: Liabilities
+    long_term_debt_noncurrent:
+      value: 40152000000.0
+      tag: LongTermDebtNoncurrent
+    long_term_debt_total:
+      value: 43151000000.0
+      tag: LongTermDebt
+    long_term_debt_current:
+      value: 2999000000.0
+      tag: LongTermDebtCurrent
+    short_term_borrowings: null
+    commercial_paper: null
+    debt_current: null
+    total_equity:
+      value: 343479000000.0
+      tag: StockholdersEquity
+    minority_interest: null
+    preferred_equity: null
+    shares_outstanding:
+      value: 7434000000.0
+      tag: CommonStockSharesOutstanding
+  bal2:
+    total_assets:
+      value: 512163000000.0
+      tag: Assets
+  cover_shares:
+    value: 7425545491.0
+    date: '2026-07-23'
+NVDA:
+  as_of: '2026-03-13'
+  tenk: 0001045810-26-000021
+  tenk_prior: 0001045810-25-000023
+  fy0_end: '2026-01-25'
+  fy1_end: '2025-01-26'
+  fy2_end: '2024-01-28'
+  fy0:
+    revenue:
+      value: 215938000000.0
+      tag: Revenues
+    cost_of_revenue:
+      value: 62475000000.0
+      tag: CostOfRevenue
+    operating_income:
+      value: 130387000000.0
+      tag: OperatingIncomeLoss
+    costs_and_expenses: null
+    interest_expense:
+      value: 259000000.0
+      tag: InterestExpenseNonoperating
+    interest_paid: null
+    pretax_income:
+      value: 141450000000.0
+      tag: IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest
+    income_tax:
+      value: 21383000000.0
+      tag: IncomeTaxExpenseBenefit
+    net_income:
+      value: 120067000000.0
+      tag: NetIncomeLoss
+    depreciation:
+      value: 2843000000.0
+      tag: DepreciationDepletionAndAmortization
+    cfo:
+      value: 102718000000.0
+      tag: NetCashProvidedByUsedInOperatingActivities
+    capex:
+      value: 6042000000.0
+      tag: PaymentsToAcquireProductiveAssets
+    dividends_paid:
+      value: 974000000.0
+      tag: PaymentsOfDividends
+    share_repurchases:
+      value: 40086000000.0
+      tag: PaymentsForRepurchaseOfCommonStock
+    share_issuance: null
+  fy1:
+    revenue:
+      value: 130497000000.0
+      tag: Revenues
+    cost_of_revenue:
+      value: 32639000000.0
+      tag: CostOfRevenue
+    operating_income:
+      value: 81453000000.0
+      tag: OperatingIncomeLoss
+    costs_and_expenses: null
+    interest_expense:
+      value: 247000000.0
+      tag: InterestExpenseNonoperating
+    interest_paid: null
+    pretax_income:
+      value: 84026000000.0
+      tag: IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest
+    income_tax:
+      value: 11146000000.0
+      tag: IncomeTaxExpenseBenefit
+    net_income:
+      value: 72880000000.0
+      tag: NetIncomeLoss
+    depreciation:
+      value: 1864000000.0
+      tag: DepreciationDepletionAndAmortization
+    cfo:
+      value: 64089000000.0
+      tag: NetCashProvidedByUsedInOperatingActivities
+    capex:
+      value: 3236000000.0
+      tag: PaymentsToAcquireProductiveAssets
+    dividends_paid:
+      value: 834000000.0
+      tag: PaymentsOfDividends
+    share_repurchases:
+      value: 33706000000.0
+      tag: PaymentsForRepurchaseOfCommonStock
+    share_issuance: null
+  bal0:
+    cash_and_equivalents:
+      value: 10605000000.0
+      tag: CashAndCashEquivalentsAtCarryingValue
+    short_term_investments:
+      value: 20427000000.0
+      tag: AvailableForSaleSecuritiesDebtMaturitiesWithinOneYearFairValue
+    current_assets:
+      value: 125605000000.0
+      tag: AssetsCurrent
+    total_assets:
+      value: 206803000000.0
+      tag: Assets
+    current_liabilities:
+      value: 32163000000.0
+      tag: LiabilitiesCurrent
+    total_liabilities:
+      value: 49510000000.0
+      tag: Liabilities
+    long_term_debt_noncurrent:
+      value: 7469000000.0
+      tag: LongTermDebtNoncurrent
+    long_term_debt_total:
+      value: 8468000000.0
+      tag: LongTermDebt
+    long_term_debt_current:
+      value: 999000000.0
+      tag: LongTermDebtCurrent
+    short_term_borrowings: null
+    commercial_paper: null
+    debt_current:
+      value: 999000000.0
+      tag: DebtCurrent
+    total_equity:
+      value: 157293000000.0
+      tag: StockholdersEquity
+    minority_interest: null
+    preferred_equity: null
+    shares_outstanding:
+      value: 24304000000.0
+      tag: CommonStockSharesOutstanding
+  bal1:
+    cash_and_equivalents:
+      value: 8589000000.0
+      tag: CashAndCashEquivalentsAtCarryingValue
+    short_term_investments:
+      value: 34621000000.0
+      tag: MarketableSecuritiesCurrent  # not in the latest 10-K comparatives; point in time = last 10-Q (0001045810-25-000230)
+    current_assets:
+      value: 80126000000.0
+      tag: AssetsCurrent
+    total_assets:
+      value: 111601000000.0
+      tag: Assets
+    current_liabilities:
+      value: 18047000000.0
+      tag: LiabilitiesCurrent
+    total_liabilities:
+      value: 32274000000.0
+      tag: Liabilities
+    long_term_debt_noncurrent:
+      value: 8463000000.0
+      tag: LongTermDebtNoncurrent
+    long_term_debt_total:
+      value: 8463000000.0
+      tag: LongTermDebt
+    long_term_debt_current:
+      value: 0.0
+      tag: LongTermDebtCurrent
+    short_term_borrowings: null
+    commercial_paper:
+      value: 0.0
+      tag: CommercialPaper  # prior 10-K (0001045810-25-000023): last value known at as_of
+    debt_current:
+      value: 0.0
+      tag: DebtCurrent
+    total_equity:
+      value: 79327000000.0
+      tag: StockholdersEquity
+    minority_interest: null
+    preferred_equity: null
+    shares_outstanding:
+      value: 24477000000.0
+      tag: CommonStockSharesOutstanding
+  bal2:
+    total_assets:
+      value: 65728000000.0
+      tag: Assets
+  cover_shares:
+    value: 24300000000.0
+    date: '2026-02-20'
+MCD:
+  as_of: '2026-03-13'
+  tenk: 0000063908-26-000035
+  tenk_prior: 0000063908-25-000012
+  fy0_end: '2025-12-31'
+  fy1_end: '2024-12-31'
+  fy2_end: '2023-12-31'
+  fy0:
+    revenue:
+      value: 26885000000.0
+      tag: Revenues
+    cost_of_revenue: null
+    operating_income:
+      value: 12393000000.0
+      tag: OperatingIncomeLoss
+    costs_and_expenses:
+      value: 14492000000.0
+      tag: CostsAndExpenses
+    interest_expense:
+      value: 1582000000.0
+      tag: InterestExpense
+    interest_paid:
+      value: 1555000000.0
+      tag: InterestPaidNet
+    pretax_income:
+      value: 10897000000.0
+      tag: IncomeLossFromContinuingOperationsBeforeIncomeTaxesDomestic+IncomeLossFromContinuingOperationsBeforeIncomeTaxesForeign
+    income_tax:
+      value: 2334000000.0
+      tag: IncomeTaxExpenseBenefit
+    net_income:
+      value: 8563000000.0
+      tag: NetIncomeLoss
+    depreciation:
+      value: 457000000.0
+      tag: DepreciationDepletionAndAmortization
+    cfo:
+      value: 10551000000.0
+      tag: NetCashProvidedByUsedInOperatingActivities
+    capex:
+      value: 3365000000.0
+      tag: PaymentsToAcquirePropertyPlantAndEquipment
+    dividends_paid:
+      value: 5115000000.0
+      tag: PaymentsOfDividendsCommonStock
+    share_repurchases:
+      value: 2056000000.0
+      tag: PaymentsForRepurchaseOfCommonStock
+    share_issuance:
+      value: 285000000.0
+      tag: ProceedsFromStockOptionsExercised
+  fy1:
+    revenue:
+      value: 25920000000.0
+      tag: Revenues
+    cost_of_revenue: null
+    operating_income:
+      value: 11712000000.0
+      tag: OperatingIncomeLoss
+    costs_and_expenses:
+      value: 14208000000.0
+      tag: CostsAndExpenses
+    interest_expense:
+      value: 1506000000.0
+      tag: InterestExpense
+    interest_paid:
+      value: 1523000000.0
+      tag: InterestPaidNet
+    pretax_income:
+      value: 10344000000.0
+      tag: IncomeLossFromContinuingOperationsBeforeIncomeTaxesDomestic+IncomeLossFromContinuingOperationsBeforeIncomeTaxesForeign
+    income_tax:
+      value: 2121000000.0
+      tag: IncomeTaxExpenseBenefit
+    net_income:
+      value: 8223000000.0
+      tag: NetIncomeLoss
+    depreciation:
+      value: 447000000.0
+      tag: DepreciationDepletionAndAmortization
+    cfo:
+      value: 9447000000.0
+      tag: NetCashProvidedByUsedInOperatingActivities
+    capex:
+      value: 2775000000.0
+      tag: PaymentsToAcquirePropertyPlantAndEquipment
+    dividends_paid:
+      value: 4870000000.0
+      tag: PaymentsOfDividendsCommonStock
+    share_repurchases:
+      value: 2824000000.0
+      tag: PaymentsForRepurchaseOfCommonStock
+    share_issuance:
+      value: 328000000.0
+      tag: ProceedsFromStockOptionsExercised
+  bal0:
+    cash_and_equivalents:
+      value: 774000000.0
+      tag: CashAndCashEquivalentsAtCarryingValue
+    short_term_investments: null
+    current_assets:
+      value: 4163000000.0
+      tag: AssetsCurrent
+    total_assets:
+      value: 59515000000.0
+      tag: Assets
+    current_liabilities:
+      value: 4361000000.0
+      tag: LiabilitiesCurrent
+    total_liabilities: null
+    long_term_debt_noncurrent:
+      value: 39973000000.0
+      tag: LongTermDebtNoncurrent
+    long_term_debt_total:
+      value: 39973000000.0
+      tag: LongTermDebt
+    long_term_debt_current:
+      value: 725000000.0
+      tag: LongTermDebtCurrent
+    short_term_borrowings: null
+    commercial_paper:
+      value: 798000000.0
+      tag: CommercialPaper
+    debt_current: null
+    total_equity:
+      value: -1791000000.0
+      tag: StockholdersEquity
+    minority_interest: null
+    preferred_equity:
+      value: 0.0
+      tag: PreferredStockValue
+    shares_outstanding: null
+  bal1:
+    cash_and_equivalents:
+      value: 1085000000.0
+      tag: CashAndCashEquivalentsAtCarryingValue
+    short_term_investments: null
+    current_assets:
+      value: 4599000000.0
+      tag: AssetsCurrent
+    total_assets:
+      value: 55182000000.0
+      tag: Assets
+    current_liabilities:
+      value: 3861000000.0
+      tag: LiabilitiesCurrent
+    total_liabilities: null
+    long_term_debt_noncurrent:
+      value: 38424000000.0
+      tag: LongTermDebtNoncurrent
+    long_term_debt_total:
+      value: 38424000000.0
+      tag: LongTermDebt
+    long_term_debt_current: null
+    short_term_borrowings: null
+    commercial_paper:
+      value: 790000000.0
+      tag: CommercialPaper
+    debt_current: null
+    total_equity:
+      value: -3797000000.0
+      tag: StockholdersEquity
+    minority_interest: null
+    preferred_equity:
+      value: 0.0
+      tag: PreferredStockValue
+    shares_outstanding: null
+  bal2:
+    total_assets:
+      value: 56147000000.0
+      tag: Assets
+  cover_shares:
+    value: 710398642.0
+    date: '2026-01-31'
+BKNG:
+  as_of: '2026-03-06'
+  tenk: 0001075531-26-000009
+  tenk_prior: 0001075531-25-000010
+  fy0_end: '2025-12-31'
+  fy1_end: '2024-12-31'
+  fy2_end: '2023-12-31'
+  fy0:
+    revenue:
+      value: 26917000000.0
+      tag: Revenues
+    cost_of_revenue: null
+    operating_income:
+      value: 8825000000.0
+      tag: OperatingIncomeLoss
+    costs_and_expenses: null
+    interest_expense:
+      value: 1617000000.0
+      tag: InterestExpenseNonoperating
+    interest_paid:
+      value: 1100000000.0
+      tag: InterestPaidNet
+    pretax_income:
+      value: 6832000000.0
+      tag: IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest
+    income_tax:
+      value: 1428000000.0
+      tag: IncomeTaxExpenseBenefit
+    net_income:
+      value: 5404000000.0
+      tag: NetIncomeLossAvailableToCommonStockholdersBasic
+    depreciation:
+      value: 623000000.0
+      tag: DepreciationDepletionAndAmortization
+    cfo:
+      value: 9409000000.0
+      tag: NetCashProvidedByUsedInOperatingActivities
+    capex:
+      value: 322000000.0
+      tag: PaymentsToAcquirePropertyPlantAndEquipment
+    dividends_paid:
+      value: 1248000000.0
+      tag: PaymentsOfDividends
+    share_repurchases:
+      value: 6440000000.0
+      tag: PaymentsForRepurchaseOfCommonStock
+    share_issuance:
+      value: 15000000.0
+      tag: ProceedsFromStockOptionsExercised
+  fy1:
+    revenue:
+      value: 23739000000.0
+      tag: Revenues
+    cost_of_revenue: null
+    operating_income:
+      value: 7555000000.0
+      tag: OperatingIncomeLoss
+    costs_and_expenses: null
+    interest_expense:
+      value: 1295000000.0
+      tag: InterestExpenseNonoperating
+    interest_paid:
+      value: 953000000.0
+      tag: InterestPaidNet
+    pretax_income:
+      value: 7292000000.0
+      tag: IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest
+    income_tax:
+      value: 1410000000.0
+      tag: IncomeTaxExpenseBenefit
+    net_income:
+      value: 5882000000.0
+      tag: NetIncomeLossAvailableToCommonStockholdersBasic
+    depreciation:
+      value: 591000000.0
+      tag: DepreciationDepletionAndAmortization
+    cfo:
+      value: 8323000000.0
+      tag: NetCashProvidedByUsedInOperatingActivities
+    capex:
+      value: 429000000.0
+      tag: PaymentsToAcquirePropertyPlantAndEquipment
+    dividends_paid:
+      value: 1174000000.0
+      tag: PaymentsOfDividends
+    share_repurchases:
+      value: 6509000000.0
+      tag: PaymentsForRepurchaseOfCommonStock
+    share_issuance:
+      value: 14000000.0
+      tag: ProceedsFromStockOptionsExercised
+  bal0:
+    cash_and_equivalents:
+      value: 17203000000.0
+      tag: CashAndCashEquivalentsAtCarryingValue
+    short_term_investments: null
+    current_assets:
+      value: 22264000000.0
+      tag: AssetsCurrent
+    total_assets:
+      value: 29264000000.0
+      tag: Assets
+    current_liabilities:
+      value: 16698000000.0
+      tag: LiabilitiesCurrent
+    total_liabilities:
+      value: 34842000000.0
+      tag: Liabilities
+    long_term_debt_noncurrent:
+      value: 16856000000.0
+      tag: LongTermDebtNoncurrent
+    long_term_debt_total:
+      value: 18736000000.0
+      tag: LongTermDebt
+    long_term_debt_current:
+      value: 1880000000.0
+      tag: LongTermDebtCurrent
+    short_term_borrowings: null
+    commercial_paper: null
+    debt_current: null
+    total_equity:
+      value: -5578000000.0
+      tag: StockholdersEquity
+    minority_interest: null
+    preferred_equity: null
+    shares_outstanding: null
+  bal1:
+    cash_and_equivalents:
+      value: 16164000000.0
+      tag: CashAndCashEquivalentsAtCarryingValue
+    short_term_investments: null
+    current_assets:
+      value: 20491000000.0
+      tag: AssetsCurrent
+    total_assets:
+      value: 27708000000.0
+      tag: Assets
+    current_liabilities:
+      value: 15647000000.0
+      tag: LiabilitiesCurrent
+    total_liabilities:
+      value: 31728000000.0
+      tag: Liabilities
+    long_term_debt_noncurrent:
+      value: 14853000000.0
+      tag: LongTermDebtNoncurrent
+    long_term_debt_total:
+      value: 16598000000.0
+      tag: LongTermDebt
+    long_term_debt_current:
+      value: 1745000000.0
+      tag: LongTermDebtCurrent
+    short_term_borrowings: null
+    commercial_paper: null
+    debt_current: null
+    total_equity:
+      value: -4020000000.0
+      tag: StockholdersEquity
+    minority_interest: null
+    preferred_equity: null
+    shares_outstanding: null
+  bal2:
+    total_assets:
+      value: 24342000000.0
+      tag: Assets
+  cover_shares:
+    value: 31673346.0
+    date: '2026-02-10'
