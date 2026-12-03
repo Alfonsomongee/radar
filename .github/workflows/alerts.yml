@@ -1,0 +1,92 @@
+name: In-app alerts evaluation
+
+# Automated technical/quantitative alert evaluation schedules (UTC):
+#   - 1D candle close: 00:03 UTC every day
+#   - 1W candle close: 00:05 UTC every Monday
+#   - 1M candle close: 00:10 UTC on day 1 of every month
+#   - Intraday levels: every 15 minutes (only rules with evaluation_mode = 'intraday')
+
+on:
+  schedule:
+    - cron: "3 0 * * *"
+    - cron: "5 0 * * 1"
+    - cron: "10 0 1 * *"
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Evaluation mode (candle_close | intraday | all)"
+        required: false
+        default: "all"
+      timeframe:
+        description: "Timeframe (1D | 1W | 1M | intraday | all)"
+        required: false
+        default: "all"
+      dry_run:
+        description: "Dry run without writing alert_messages"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alerts-${{ github.event.schedule || inputs.timeframe || 'manual' }}
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    name: Evaluate alerts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ vars.PIPELINE_REF || github.ref }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Resolve schedule parameters and evaluate
+        run: |
+          MODE="all"
+          TF="all"
+          DRY=""
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            case "${{ github.event.schedule }}" in
+              "3 0 * * *")
+                MODE="candle_close"
+                TF="1D"
+                ;;
+              "5 0 * * 1")
+                MODE="candle_close"
+                TF="1W"
+                ;;
+              "10 0 1 * *")
+                MODE="candle_close"
+                TF="1M"
+                ;;
+              "*/15 * * * *")
+                MODE="intraday"
+                TF="intraday"
+                ;;
+            esac
+          else
+            MODE="${{ inputs.mode || 'all' }}"
+            TF="${{ inputs.timeframe || 'all' }}"
+            if [ "${{ inputs.dry_run }}" = "true" ]; then
+              DRY="--dry-run"
+            fi
+          fi
+          echo "Running alerts evaluation: mode=$MODE timeframe=$TF $DRY"
+          npm run alerts:evaluate -- --mode "$MODE" --timeframe "$TF" $DRY

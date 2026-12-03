@@ -1,11 +1,14 @@
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 
-const PUBLIC = ["/login", "/auth/", "/manifest.webmanifest", "/icon", "/apple-icon"];
+const PUBLIC = ["/login", "/auth/", "/manifest.webmanifest", "/icon", "/apple-icon", "/api/alerts/evaluate"];
 
 /** Refreshes the Supabase session cookies and sends anonymous visitors to /login.
  * Optimistic check only: pages and actions verify the user again (lib/auth.ts). */
 export async function proxy(request: NextRequest) {
+  if (process.env.RADAR_CAPTURE_MODE === "1" && request.nextUrl.pathname.startsWith("/capture/")) {
+    return NextResponse.next({ request });
+  }
   let response = NextResponse.next({ request });
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",

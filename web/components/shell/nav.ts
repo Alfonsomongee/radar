@@ -16,11 +16,12 @@ export const SECTIONS: NavSection[] = [
       { href: "/senales", label: "Señales" },
       { href: "/universo", label: "Universo" },
       { href: "/graficos/SPY", label: "Gráficos" },
+      { href: "/alertas", label: "Alertas" },
       { href: "/regimen", label: "Régimen" },
       { href: "/cartera", label: "Cartera del radar" },
       { href: "/rendimiento", label: "Rendimiento" },
     ],
-    match: ["/semana", "/dia", "/senales", "/universo", "/graficos", "/regimen", "/cartera", "/rendimiento", "/ticker"],
+    match: ["/semana", "/dia", "/senales", "/universo", "/graficos", "/alertas", "/regimen", "/cartera", "/rendimiento", "/ticker"],
   },
   {
     id: "patrimonio",

@@ -6,6 +6,7 @@ describe("navigation", () => {
     expect(activeSection("/").id).toBe("inicio");
     expect(activeSection("/ticker/NVDA").id).toBe("radar");
     expect(activeSection("/semana/2026-11-13").id).toBe("radar");
+    expect(activeSection("/alertas").id).toBe("radar");
     expect(activeSection("/patrimonio/fiscal").id).toBe("patrimonio");
     expect(activeSection("/ajustes").id).toBe("sistema");
   });

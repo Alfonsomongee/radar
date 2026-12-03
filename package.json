@@ -1,0 +1,8 @@
+{
+  "name": "radar",
+  "private": true,
+  "scripts": {
+    "capturas": "npm --prefix web run capturas --",
+    "alerts:evaluate": "npm --prefix web run alerts:evaluate --"
+  }
+}

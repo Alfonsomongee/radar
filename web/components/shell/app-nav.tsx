@@ -4,6 +4,7 @@ import { ChartNoAxesColumn, House, Search, Settings2, Wallet } from "lucide-reac
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { AlertBell } from "@/components/alerts/alert-bell";
 import { cn } from "@/lib/utils";
 import { activePage, activeSection, SECTIONS, type NavSection } from "./nav";
 
@@ -18,14 +19,14 @@ export function openSearch() {
   window.dispatchEvent(new Event("radar:search"));
 }
 
-/** Top bar (sections + search) and, below it, the tabs of the current section. */
+/** Top bar (sections + search + alerts) and, below it, the tabs of the current section. */
 export function TopNav({ signOut }: { signOut: ReactNode }) {
   const path = usePathname();
   const section = activeSection(path);
   const page = activePage(path, section);
   return (
     <header className="bg-background/90 sticky top-0 z-30 backdrop-blur supports-[backdrop-filter]:bg-background/75">
-      <div className="mx-auto flex h-14 w-full max-w-5xl items-center gap-6 px-5">
+      <div className="mx-auto flex h-14 w-full max-w-5xl items-center gap-4 px-5 md:gap-6">
         <Link href="/" className="text-[15px] font-semibold tracking-tight">
           Radar
         </Link>
@@ -41,6 +42,7 @@ export function TopNav({ signOut }: { signOut: ReactNode }) {
           <span className="hidden md:inline">Buscar un valor</span>
           <kbd className="ml-auto hidden text-xs md:inline">Ctrl K</kbd>
         </button>
+        <AlertBell />
         <div className="hidden md:block">{signOut}</div>
       </div>
       {section.pages.length > 0 && (
