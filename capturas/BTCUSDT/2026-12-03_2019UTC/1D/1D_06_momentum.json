@@ -1,0 +1,93 @@
+{
+  "symbol": "BTCUSDT",
+  "timeframe": "1D",
+  "escala": "lineal",
+  "rango_visible": {
+    "desde": "2026-03-09T00:00:00.000Z",
+    "hasta": "2026-12-03T00:00:00.000Z"
+  },
+  "generado_utc": "2026-12-03T20:19:45.161Z",
+  "precio_ultimo": 52574.45,
+  "ultima_vela": {
+    "apertura_utc": "2026-12-03T00:00:00.000Z",
+    "o": 58934.83,
+    "h": 59639.82,
+    "l": 50855,
+    "c": 52574.45,
+    "v": 111539.27,
+    "cerrada": false
+  },
+  "ultima_vela_cerrada": {
+    "apertura_utc": "2026-12-02T00:00:00.000Z",
+    "o": 59696.32,
+    "h": 60751.05,
+    "l": 58800,
+    "c": 58934.83,
+    "v": 18423.83
+  },
+  "indicadores": {
+    "RSI (14) y divergencias": {
+      "parametros": {
+        "periodo": 14,
+        "ma_periodo": 14,
+        "pivotes_lr": [
+          5,
+          5
+        ]
+      },
+      "valor_ultima_cerrada": 26.82,
+      "valor_actual": 17.69,
+      "pendiente_5_barras": 0.05,
+      "estado": {
+        "zona": "sobreventa",
+        "ma_14_ultima_cerrada": 25.52,
+        "ma_14_actual": 25.32
+      }
+    },
+    "ATR (14)": {
+      "parametros": {
+        "periodo": 14
+      },
+      "valor_ultima_cerrada": {
+        "abs_usd": 2760.35,
+        "pct": 4.68
+      },
+      "valor_actual": {
+        "abs_usd": 3190.67,
+        "pct": 6.07
+      },
+      "pendiente_5_barras": -48.48,
+      "estado": null
+    }
+  },
+  "divergencias": [
+    {
+      "indicador": "RSI (14)",
+      "tipo": "alcista",
+      "fechas": [
+        "2026-06-05T00:00:00.000Z",
+        "2026-06-25T00:00:00.000Z"
+      ],
+      "confirmada": true
+    },
+    {
+      "indicador": "RSI (14)",
+      "tipo": "alcista",
+      "fechas": [
+        "2026-06-25T00:00:00.000Z",
+        "2026-07-01T00:00:00.000Z"
+      ],
+      "confirmada": true
+    },
+    {
+      "indicador": "RSI (14)",
+      "tipo": "alcista",
+      "fechas": [
+        "2026-10-08T00:00:00.000Z",
+        "2026-10-15T00:00:00.000Z"
+      ],
+      "confirmada": true
+    }
+  ],
+  "avisos": []
+}

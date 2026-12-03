@@ -1,0 +1,118 @@
+{
+  "symbol": "BTCUSDT",
+  "timeframe": "1W",
+  "escala": "log",
+  "rango_visible": {
+    "desde": "2021-01-04T00:00:00.000Z",
+    "hasta": "2026-11-30T00:00:00.000Z"
+  },
+  "generado_utc": "2026-12-03T20:19:45.161Z",
+  "precio_ultimo": 52574.45,
+  "ultima_vela": {
+    "apertura_utc": "2026-11-30T00:00:00.000Z",
+    "o": 60013.02,
+    "h": 61500,
+    "l": 50855,
+    "c": 52574.45,
+    "v": 176153.43,
+    "cerrada": false
+  },
+  "ultima_vela_cerrada": {
+    "apertura_utc": "2026-11-23T00:00:00.000Z",
+    "o": 61271.09,
+    "h": 64603.12,
+    "l": 57300.38,
+    "c": 60013.02,
+    "v": 139446.14
+  },
+  "indicadores": {
+    "SMA 30": {
+      "parametros": {
+        "periodo": 30,
+        "tipo": "SMA"
+      },
+      "valor_ultima_cerrada": 72065.41,
+      "valor_actual": 71077.56,
+      "pendiente_5_barras": -206.42,
+      "estado": "bajista"
+    },
+    "RSI (14) y divergencias": {
+      "parametros": {
+        "periodo": 14,
+        "ma_periodo": 14,
+        "pivotes_lr": [
+          5,
+          5
+        ]
+      },
+      "valor_ultima_cerrada": 34.45,
+      "valor_actual": 29.44,
+      "pendiente_5_barras": -4.04,
+      "estado": {
+        "zona": "sobreventa",
+        "ma_14_ultima_cerrada": 52.41,
+        "ma_14_actual": 50.48
+      }
+    },
+    "Fuerza relativa Mansfield": {
+      "parametros": {
+        "benchmark": "SPY",
+        "periodo": 52
+      },
+      "valor_ultima_cerrada": -20.3,
+      "valor_actual": -30.36,
+      "pendiente_5_barras": -3.53,
+      "estado": "por debajo del benchmark"
+    }
+  },
+  "divergencias": [
+    {
+      "indicador": "RSI (14)",
+      "tipo": "bajista",
+      "fechas": [
+        "2023-04-10T00:00:00.000Z",
+        "2023-07-10T00:00:00.000Z"
+      ],
+      "confirmada": true
+    },
+    {
+      "indicador": "RSI (14)",
+      "tipo": "bajista",
+      "fechas": [
+        "2025-01-20T00:00:00.000Z",
+        "2025-05-19T00:00:00.000Z"
+      ],
+      "confirmada": true
+    },
+    {
+      "indicador": "RSI (14)",
+      "tipo": "bajista",
+      "fechas": [
+        "2025-05-19T00:00:00.000Z",
+        "2025-08-11T00:00:00.000Z"
+      ],
+      "confirmada": true
+    },
+    {
+      "indicador": "RSI (14)",
+      "tipo": "bajista",
+      "fechas": [
+        "2025-08-11T00:00:00.000Z",
+        "2025-10-06T00:00:00.000Z"
+      ],
+      "confirmada": true
+    },
+    {
+      "indicador": "RSI (14)",
+      "tipo": "alcista",
+      "fechas": [
+        "2026-02-02T00:00:00.000Z",
+        "2026-06-29T00:00:00.000Z"
+      ],
+      "confirmada": true
+    }
+  ],
+  "avisos": [
+    "Benchmark SPY para Mansfield RS obtenido del endpoint público de Yahoo Finance (sin credenciales ni clave de Alpaca)."
+  ]
+}

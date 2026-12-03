@@ -1,0 +1,61 @@
+{
+  "symbol": "BTCUSDT",
+  "timeframe": "1D",
+  "escala": "lineal",
+  "rango_visible": {
+    "desde": "2026-03-09T00:00:00.000Z",
+    "hasta": "2026-12-03T00:00:00.000Z"
+  },
+  "generado_utc": "2026-12-03T20:19:45.161Z",
+  "precio_ultimo": 52574.45,
+  "ultima_vela": {
+    "apertura_utc": "2026-12-03T00:00:00.000Z",
+    "o": 58934.83,
+    "h": 59639.82,
+    "l": 50855,
+    "c": 52574.45,
+    "v": 111539.27,
+    "cerrada": false
+  },
+  "ultima_vela_cerrada": {
+    "apertura_utc": "2026-12-02T00:00:00.000Z",
+    "o": 59696.32,
+    "h": 60751.05,
+    "l": 58800,
+    "c": 58934.83,
+    "v": 18423.83
+  },
+  "indicadores": {
+    "RVOL (20)": {
+      "parametros": {
+        "periodo": 20
+      },
+      "valor_ultima_cerrada": 0.75,
+      "valor_actual": 4.54,
+      "pendiente_5_barras": -0.03,
+      "estado": "clímax"
+    },
+    "CVD": {
+      "parametros": {
+        "reset": "continuous",
+        "estimado": false,
+        "fuente": "taker-buy Binance"
+      },
+      "valor_ultima_cerrada": -1186278.13,
+      "valor_actual": -1186771.36,
+      "pendiente_5_barras": 922.32,
+      "estado": "distribución neta negativa"
+    },
+    "Coinbase Premium": {
+      "parametros": {
+        "par_coinbase": "BTC-USD",
+        "unidad": "%"
+      },
+      "valor_ultima_cerrada": -0.13,
+      "valor_actual": -0.2,
+      "pendiente_5_barras": 0,
+      "estado": "descuento (USD < USDT)"
+    }
+  },
+  "avisos": []
+}

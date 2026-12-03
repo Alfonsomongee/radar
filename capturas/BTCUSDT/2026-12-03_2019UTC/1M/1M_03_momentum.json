@@ -1,0 +1,80 @@
+{
+  "symbol": "BTCUSDT",
+  "timeframe": "1M",
+  "escala": "log",
+  "rango_visible": {
+    "desde": "2017-08-01T00:00:00.000Z",
+    "hasta": "2026-12-01T00:00:00.000Z"
+  },
+  "generado_utc": "2026-12-03T20:19:45.161Z",
+  "precio_ultimo": 52574.45,
+  "ultima_vela": {
+    "apertura_utc": "2026-12-01T00:00:00.000Z",
+    "o": 59612.77,
+    "h": 61500,
+    "l": 50855,
+    "c": 52574.45,
+    "v": 153391.34,
+    "cerrada": false
+  },
+  "ultima_vela_cerrada": {
+    "apertura_utc": "2026-11-01T00:00:00.000Z",
+    "o": 77582.02,
+    "h": 81196.01,
+    "l": 55130,
+    "c": 59612.76,
+    "v": 624763.52
+  },
+  "indicadores": {
+    "RSI (14) y divergencias": {
+      "parametros": {
+        "periodo": 14,
+        "ma_periodo": 14,
+        "pivotes_lr": [
+          5,
+          5
+        ]
+      },
+      "valor_ultima_cerrada": 42.68,
+      "valor_actual": 40.12,
+      "pendiente_5_barras": 0.39,
+      "estado": {
+        "zona": "neutral",
+        "ma_14_ultima_cerrada": 49.13,
+        "ma_14_actual": 47.28
+      }
+    },
+    "Squeeze Momentum": {
+      "parametros": {
+        "longitud": 20,
+        "bb_mult": 2,
+        "kc_mult": 1.5
+      },
+      "valor_ultima_cerrada": -32949.17,
+      "valor_actual": -36612.46,
+      "pendiente_5_barras": -2206.23,
+      "estado": "squeeze off · color red"
+    }
+  },
+  "divergencias": [
+    {
+      "indicador": "RSI (14)",
+      "tipo": "bajista",
+      "fechas": [
+        "2021-04-01T00:00:00.000Z",
+        "2021-11-01T00:00:00.000Z"
+      ],
+      "confirmada": true
+    },
+    {
+      "indicador": "RSI (14)",
+      "tipo": "bajista",
+      "fechas": [
+        "2024-03-01T00:00:00.000Z",
+        "2025-10-01T00:00:00.000Z"
+      ],
+      "confirmada": true
+    }
+  ],
+  "avisos": []
+}

@@ -11,7 +11,7 @@ import type { Bar } from "@/lib/charts/types";
 
 type CryptoTf = "4h" | "1d" | "1w" | "1M" | "3M";
 const PAGES: Record<CryptoTf, number> = { "4h": 3, "1d": 2, "1w": 1, "1M": 1, "3M": 1 };
-export type CryptoStatus = "loading" | "live" | "reconnecting" | "error";
+export type CryptoStatus = "loading" | "live" | "frozen" | "reconnecting" | "error";
 
 async function getJson(url: string): Promise<unknown> {
   const r = await fetch(url, { cache: "no-store" });
@@ -46,8 +46,8 @@ const EMPTY: Omit<Feed, "key"> = { status: "loading", error: null, bars: [], fet
 
 /** Candles + live WebSocket of a crypto pair, and (when asked) the Coinbase candles for the premium index. State is keyed by symbol and timeframe, so a
  * change shows "loading" immediately without resetting state inside an effect. */
-export function useCryptoFeed(p: { enabled: boolean; symbol: CryptoSymbol; tf: Tf; wantPremium: boolean }) {
-  const { enabled, symbol, tf, wantPremium } = p;
+export function useCryptoFeed(p: { enabled: boolean; symbol: CryptoSymbol; tf: Tf; wantPremium: boolean; freeze?: boolean }) {
+  const { enabled, symbol, tf, wantPremium, freeze = false } = p;
   const key = `${symbol}|${tf}`;
   const [feed, setFeed] = useState<Feed>({ key: "", ...EMPTY });
   const [cb, setCb] = useState<{ key: string; bars: Bar[] | null; error: string | null }>({ key: "", bars: null, error: null });
@@ -55,7 +55,7 @@ export function useCryptoFeed(p: { enabled: boolean; symbol: CryptoSymbol; tf: T
   const cur = feed.key === key ? feed : { key, ...EMPTY };
   const ready = cur.bars.length > 0;
 
-  // History first, then the WebSocket
+  // History first, then the WebSocket (skipped when `freeze` is set for deterministic capture snapshots)
   useEffect(() => {
     if (!enabled) return;
     let cancelled = false;
@@ -93,7 +93,8 @@ export function useCryptoFeed(p: { enabled: boolean; symbol: CryptoSymbol; tf: T
       .then((bars) => {
         if (cancelled) return;
         firstT.current = (bars[0] as Bar).t;
-        patch((f) => ({ ...f, bars, error: null, fetchedAt: new Date().toISOString() }));
+        patch((f) => ({ ...f, bars, error: null, fetchedAt: new Date().toISOString(), ...(freeze ? { status: "frozen" as const } : {}) }));
+        if (freeze) return;
         connect();
         // Throttle the redraws: the socket can send several frames per second.
         flush = window.setInterval(() => {
@@ -111,7 +112,7 @@ export function useCryptoFeed(p: { enabled: boolean; symbol: CryptoSymbol; tf: T
       window.clearInterval(flush);
       ws?.close();
     };
-  }, [enabled, symbol, tf, key]);
+  }, [enabled, symbol, tf, key, freeze]);
 
   // Coinbase candles (premium index): history in windows of 300 candles, then the newest window every minute while the tab is visible
   const cbKey = `${key}|${wantPremium}`;
@@ -132,6 +133,11 @@ export function useCryptoFeed(p: { enabled: boolean; symbol: CryptoSymbol; tf: T
     load(coinbaseWindows(fromSec, Math.floor(Date.now() / 1000), gran))
       .then((pages) => !cancelled && setCb({ key: cbKey, bars: mergePages(pages), error: null }))
       .catch((e: unknown) => !cancelled && setCb({ key: cbKey, bars: null, error: e instanceof Error ? `Coinbase: ${e.message}` : "Coinbase no respondió" }));
+    if (freeze) {
+      return () => {
+        cancelled = true;
+      };
+    }
     const id = window.setInterval(() => {
       if (document.visibilityState !== "visible") return;
       const now = Math.floor(Date.now() / 1000);
@@ -143,8 +149,8 @@ export function useCryptoFeed(p: { enabled: boolean; symbol: CryptoSymbol; tf: T
       cancelled = true;
       window.clearInterval(id);
     };
-  }, [enabled, wantPremium, ready, symbol, tf, cbKey]);
+  }, [enabled, wantPremium, ready, symbol, tf, cbKey, freeze]);
 
   const cbCur = cb.key === cbKey ? cb : { key: cbKey, bars: null, error: null };
-  return { base: cur.bars, status: cur.status, error: cur.error, coinbase: cbCur.bars, premiumError: cbCur.error, fetchedAt: cur.fetchedAt };
+  return { base: cur.bars, status: cur.status, error: cur.error, coinbase: cbCur.bars, premiumError: cbCur.error, fetchedAt: cur.fetchedAt, coinbaseDone: !wantPremium || cb.key === cbKey };
 }

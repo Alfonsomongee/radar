@@ -1,0 +1,110 @@
+{
+  "symbol": "BTCUSDT",
+  "timeframe": "1M",
+  "escala": "log",
+  "rango_visible": {
+    "desde": "2017-08-01T00:00:00.000Z",
+    "hasta": "2026-12-01T00:00:00.000Z"
+  },
+  "generado_utc": "2026-12-03T20:19:45.161Z",
+  "precio_ultimo": 52574.45,
+  "ultima_vela": {
+    "apertura_utc": "2026-12-01T00:00:00.000Z",
+    "o": 59612.77,
+    "h": 61500,
+    "l": 50855,
+    "c": 52574.45,
+    "v": 153391.34,
+    "cerrada": false
+  },
+  "ultima_vela_cerrada": {
+    "apertura_utc": "2026-11-01T00:00:00.000Z",
+    "o": 77582.02,
+    "h": 81196.01,
+    "l": 55130,
+    "c": 59612.76,
+    "v": 624763.52
+  },
+  "indicadores": {
+    "SMA 50": {
+      "parametros": {
+        "periodo": 50,
+        "tipo": "SMA"
+      },
+      "valor_ultima_cerrada": 64233.11,
+      "valor_actual": 64874.78,
+      "pendiente_5_barras": 991.11,
+      "estado": "alcista"
+    },
+    "Bandas de Bollinger (20, 2)": {
+      "parametros": {
+        "periodo": 20,
+        "desviaciones": 2,
+        "linea_central": "SMA 20 (incluida en BB)"
+      },
+      "valor_ultima_cerrada": {
+        "superior": 122406.45,
+        "central_sma20": 85825.9,
+        "inferior": 49245.35,
+        "bandwidth_pct": 85.24
+      },
+      "valor_actual": {
+        "superior": 122836.09,
+        "central_sma20": 83746.02,
+        "inferior": 44655.96,
+        "bandwidth_pct": 93.35
+      },
+      "pendiente_5_barras": -970.26,
+      "estado": "compresión (p17)"
+    },
+    "Regresión logarítmica (descriptiva)": {
+      "parametros": {
+        "muestra_completa": true,
+        "bandas_sigma": [
+          1,
+          2
+        ],
+        "r2": 0.79
+      },
+      "valor_ultima_cerrada": {
+        "central": 117190.06,
+        "+1σ": 187297.95,
+        "-1σ": 73324.4,
+        "+2σ": 299347.24,
+        "-2σ": 45878.19
+      },
+      "valor_actual": {
+        "central": 120463.47,
+        "+1σ": 192529.64,
+        "-1σ": 75372.53,
+        "+2σ": 307708.75,
+        "-2σ": 47159.68
+      },
+      "pendiente_5_barras": 3016.03,
+      "estado": "pendiente log positiva"
+    },
+    "Donchian + proximidad a máximos": {
+      "parametros": {
+        "n": 20
+      },
+      "valor_ultima_cerrada": {
+        "superior": 126199.63,
+        "medio": 91999.91,
+        "inferior": 57800.19,
+        "proximidad_max_gh": 0.47
+      },
+      "valor_actual": {
+        "superior": 126199.63,
+        "medio": 90664.82,
+        "inferior": 55130,
+        "proximidad_max_gh": 0.42
+      },
+      "pendiente_5_barras": -114.58,
+      "estado": "ruptura bajista"
+    }
+  },
+  "avisos": [
+    "Bandas de Bollinger (20, 2) ya dibujan su línea central SMA 20 ('BB'), por lo que no se añade SMA 20 duplicada.",
+    "Regresión logarítmica descriptiva ajustada sobre toda la muestra cargada (no point-in-time)."
+  ]
+}

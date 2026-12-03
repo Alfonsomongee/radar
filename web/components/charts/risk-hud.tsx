@@ -5,9 +5,9 @@ const signed = (x: number, d = 2) => `${x > 0 ? "+" : ""}${n(x, d)}`;
 const DASH = "—";
 
 /** Compact risk HUD: ATR(14), the 1.5x and 2.0x ATR ranges and the distance to SMA 50, SMA 200 and the last anchored VWAP. A reading aid, not an order. */
-export function RiskHudPanel({ hud, unit }: { hud: RiskHud; unit: string }) {
+export function RiskHudPanel({ hud, unit, className = "top-1 right-16" }: { hud: RiskHud; unit: string; className?: string }) {
   return (
-    <aside aria-label="HUD de riesgo" className="bg-background/85 pointer-events-none absolute top-1 right-16 z-10 w-60 rounded border px-2 py-1.5 text-xs backdrop-blur-sm">
+    <aside aria-label="HUD de riesgo" className={`bg-background/85 pointer-events-none absolute z-10 w-60 rounded border px-2 py-1.5 text-xs backdrop-blur-sm ${className}`}>
       <div className="mb-1 flex items-baseline justify-between">
         <span className="font-semibold tracking-wide uppercase">HUD de riesgo</span>
         <span className="text-muted-foreground">Cierre {n(hud.close)}</span>

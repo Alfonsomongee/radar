@@ -1,0 +1,50 @@
+{
+  "symbol": "BTCUSDT",
+  "timeframe": "1W",
+  "escala": "log",
+  "rango_visible": {
+    "desde": "2021-01-04T00:00:00.000Z",
+    "hasta": "2026-11-30T00:00:00.000Z"
+  },
+  "generado_utc": "2026-12-03T20:19:45.161Z",
+  "precio_ultimo": 52574.45,
+  "ultima_vela": {
+    "apertura_utc": "2026-11-30T00:00:00.000Z",
+    "o": 60013.02,
+    "h": 61500,
+    "l": 50855,
+    "c": 52574.45,
+    "v": 176153.43,
+    "cerrada": false
+  },
+  "ultima_vela_cerrada": {
+    "apertura_utc": "2026-11-23T00:00:00.000Z",
+    "o": 61271.09,
+    "h": 64603.12,
+    "l": 57300.38,
+    "c": 60013.02,
+    "v": 139446.14
+  },
+  "indicadores": {
+    "Gaussian Channel (144)": {
+      "parametros": {
+        "periodo": 144,
+        "polos": 4,
+        "multiplicador": 1.414
+      },
+      "valor_ultima_cerrada": {
+        "superior": 90871.34,
+        "central": 80445.85,
+        "inferior": 70020.37
+      },
+      "valor_actual": {
+        "superior": 90373.56,
+        "central": 80030.8,
+        "inferior": 69688.04
+      },
+      "pendiente_5_barras": -499.92,
+      "estado": "rojo (bajista)"
+    }
+  },
+  "avisos": []
+}

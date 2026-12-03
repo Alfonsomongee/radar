@@ -1,0 +1,84 @@
+{
+  "symbol": "BTCUSDT",
+  "timeframe": "1D",
+  "escala": "lineal",
+  "rango_visible": {
+    "desde": "2026-03-09T00:00:00.000Z",
+    "hasta": "2026-12-03T00:00:00.000Z"
+  },
+  "generado_utc": "2026-12-03T20:19:45.161Z",
+  "precio_ultimo": 52574.45,
+  "ultima_vela": {
+    "apertura_utc": "2026-12-03T00:00:00.000Z",
+    "o": 58934.83,
+    "h": 59639.82,
+    "l": 50855,
+    "c": 52574.45,
+    "v": 111539.27,
+    "cerrada": false
+  },
+  "ultima_vela_cerrada": {
+    "apertura_utc": "2026-12-02T00:00:00.000Z",
+    "o": 59696.32,
+    "h": 60751.05,
+    "l": 58800,
+    "c": 58934.83,
+    "v": 18423.83
+  },
+  "indicadores": {
+    "Volatilidad de rango (YZ / GK) + percentil": {
+      "parametros": {
+        "estimador": "YZ",
+        "ventana": 30,
+        "periodos_por_anio": 365
+      },
+      "valor_ultima_cerrada": {
+        "vol_anual_pct": 61.53,
+        "percentil": 100
+      },
+      "valor_actual": {
+        "vol_anual_pct": 67.95,
+        "percentil": 100
+      },
+      "pendiente_5_barras": 0.46,
+      "estado": "volatilidad alta (>=p80)"
+    },
+    "Volumen anormal + Amihud": {
+      "parametros": {
+        "lag_eta": 5,
+        "amihud_ventana": 21,
+        "z_ventana": 63
+      },
+      "valor_ultima_cerrada": {
+        "eta": 0,
+        "amihud_illiq_z": 0.85,
+        "vol_percentil": 34
+      },
+      "valor_actual": {
+        "eta": 1.72,
+        "amihud_illiq_z": 0.57,
+        "vol_percentil": 100
+      },
+      "pendiente_5_barras": 0.01,
+      "estado": "alerta rotación alta"
+    },
+    "Spread Abdi-Ranaldo (AR_M)": {
+      "parametros": {
+        "ventana": 30
+      },
+      "valor_ultima_cerrada": {
+        "spread_pb": 0,
+        "percentil": 61.11,
+        "z_score": -0.71
+      },
+      "valor_actual": {
+        "spread_pb": 0,
+        "percentil": 61.11,
+        "z_score": -0.68
+      },
+      "pendiente_5_barras": 0,
+      "estado": "normal"
+    }
+  },
+  "avisos": []
+}

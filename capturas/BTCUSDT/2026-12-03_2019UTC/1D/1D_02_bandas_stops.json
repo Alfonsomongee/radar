@@ -1,0 +1,81 @@
+{
+  "symbol": "BTCUSDT",
+  "timeframe": "1D",
+  "escala": "lineal",
+  "rango_visible": {
+    "desde": "2026-03-09T00:00:00.000Z",
+    "hasta": "2026-12-03T00:00:00.000Z"
+  },
+  "generado_utc": "2026-12-03T20:19:45.161Z",
+  "precio_ultimo": 52574.45,
+  "ultima_vela": {
+    "apertura_utc": "2026-12-03T00:00:00.000Z",
+    "o": 58934.83,
+    "h": 59639.82,
+    "l": 50855,
+    "c": 52574.45,
+    "v": 111539.27,
+    "cerrada": false
+  },
+  "ultima_vela_cerrada": {
+    "apertura_utc": "2026-12-02T00:00:00.000Z",
+    "o": 59696.32,
+    "h": 60751.05,
+    "l": 58800,
+    "c": 58934.83,
+    "v": 18423.83
+  },
+  "indicadores": {
+    "Bandas de Bollinger (20, 2)": {
+      "parametros": {
+        "periodo": 20,
+        "desviaciones": 2,
+        "linea_central": "SMA 20 (incluida en BB)"
+      },
+      "valor_ultima_cerrada": {
+        "superior": 66730.54,
+        "central_sma20": 61641.5,
+        "inferior": 56552.47,
+        "bandwidth_pct": 16.51
+      },
+      "valor_actual": {
+        "superior": 66418.59,
+        "central_sma20": 60854.53,
+        "inferior": 55290.46,
+        "bandwidth_pct": 18.29
+      },
+      "pendiente_5_barras": -718.61,
+      "estado": "normal (p71)"
+    },
+    "Donchian + proximidad a máximos": {
+      "parametros": {
+        "n": 20
+      },
+      "valor_ultima_cerrada": {
+        "superior": 74217.49,
+        "medio": 64673.75,
+        "inferior": 55130,
+        "proximidad_max_gh": 0.82
+      },
+      "valor_actual": {
+        "superior": 71514.01,
+        "medio": 63322.01,
+        "inferior": 55130,
+        "proximidad_max_gh": 0.77
+      },
+      "pendiente_5_barras": -203.25,
+      "estado": "ruptura bajista"
+    },
+    "ATR Trailing Stop": {
+      "parametros": {
+        "periodo": 14,
+        "multiplicador": 2
+      },
+      "valor_ultima_cerrada": 64455.54,
+      "valor_actual": 58955.79,
+      "pendiente_5_barras": -19.53,
+      "estado": "bajista (stop encima)"
+    }
+  },
+  "avisos": []
+}

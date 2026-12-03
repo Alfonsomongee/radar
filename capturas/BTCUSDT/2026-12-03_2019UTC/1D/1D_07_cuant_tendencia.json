@@ -1,0 +1,90 @@
+{
+  "symbol": "BTCUSDT",
+  "timeframe": "1D",
+  "escala": "lineal",
+  "rango_visible": {
+    "desde": "2026-03-09T00:00:00.000Z",
+    "hasta": "2026-12-03T00:00:00.000Z"
+  },
+  "generado_utc": "2026-12-03T20:19:45.161Z",
+  "precio_ultimo": 52574.45,
+  "ultima_vela": {
+    "apertura_utc": "2026-12-03T00:00:00.000Z",
+    "o": 58934.83,
+    "h": 59639.82,
+    "l": 50855,
+    "c": 52574.45,
+    "v": 111539.27,
+    "cerrada": false
+  },
+  "ultima_vela_cerrada": {
+    "apertura_utc": "2026-12-02T00:00:00.000Z",
+    "o": 59696.32,
+    "h": 60751.05,
+    "l": 58800,
+    "c": 58934.83,
+    "v": 18423.83
+  },
+  "indicadores": {
+    "Tail risk: MAX(5), drawdown y Ulcer": {
+      "parametros": {
+        "max_window": 63,
+        "top_m": 5,
+        "dd_window": 252,
+        "ulcer_window": 21
+      },
+      "valor_ultima_cerrada": {
+        "max_pct": 2.36,
+        "max_percentil": 3.97,
+        "drawdown_pct": -31.96,
+        "ulcer_index": 28.54
+      },
+      "valor_actual": {
+        "max_pct": 2.36,
+        "max_percentil": 4.37,
+        "drawdown_pct": -39.3,
+        "ulcer_index": 29.56
+      },
+      "pendiente_5_barras": -0.23,
+      "estado": "normal"
+    },
+    "TSMOM escalado por volatilidad": {
+      "parametros": {
+        "lookback": 28,
+        "skip": 0,
+        "volCom": 30,
+        "periodsPerYear": 365,
+        "targetVol": 0.4
+      },
+      "valor_ultima_cerrada": {
+        "trend_z": -2.85,
+        "peso_objetivo": -1.01,
+        "sigma_anual_pct": 39.45
+      },
+      "valor_actual": {
+        "trend_z": -2.49,
+        "peso_objetivo": -0.75,
+        "sigma_anual_pct": 53.61
+      },
+      "pendiente_5_barras": -0.13,
+      "estado": "sesgo bajista"
+    },
+    "Extensión de corto plazo (vol. rezagada)": {
+      "parametros": {
+        "k": 5,
+        "w": 20
+      },
+      "valor_ultima_cerrada": {
+        "ext_z": 0.31,
+        "retorno_k_pct": -1.66
+      },
+      "valor_actual": {
+        "ext_z": 2.29,
+        "retorno_k_pct": -12.16
+      },
+      "pendiente_5_barras": -0.01,
+      "estado": "retroceso"
+    }
+  },
+  "avisos": []
+}

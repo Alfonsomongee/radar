@@ -1,0 +1,177 @@
+{
+  "defaultSymbol": "BTCUSDT",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 2
+  },
+  "theme": "dark",
+  "forbiddenIndicators": ["wt", "cipb", "cipbh"],
+  "captures": [
+    {
+      "id": "1M_01_medias_bandas",
+      "timeframe": "1M",
+      "scale": "log",
+      "visibleRange": { "full": true },
+      "ind": ["sma50", "bb", "lrb", "donch"],
+      "description": "1M log histórico completo: SMA 50, Bandas de Bollinger (20, 2) con central SMA 20, Regresión logarítmica y Donchian + proximidad a máximos"
+    },
+    {
+      "id": "1M_02_vwap_volumen",
+      "timeframe": "1M",
+      "scale": "log",
+      "visibleRange": { "full": true },
+      "ind": ["avwap", "avb1", "avb2", "vp", "hud"],
+      "anchor": {
+        "type": "min_low_in_range",
+        "from": "2022-01-01",
+        "to": "2023-03-01",
+        "expectedMonth": "2022-11",
+        "label": "Vela del mínimo de noviembre de 2022 (~15.476 USD)"
+      },
+      "vpRange": { "mode": "fr", "type": "full", "label": "Todo el histórico" },
+      "hudPosition": "top-left",
+      "description": "1M log histórico completo: Anchored VWAP ±1σ/±2σ desde mínimo nov-2022, Volume Profile histórico completo y HUD de riesgo"
+    },
+    {
+      "id": "1M_03_momentum",
+      "timeframe": "1M",
+      "scale": "log",
+      "visibleRange": { "full": true },
+      "ind": ["rsi", "sqz"],
+      "description": "1M log histórico completo: solo velas + RSI (14) y divergencias + Squeeze Momentum"
+    },
+    {
+      "id": "1W_01_medias",
+      "timeframe": "1W",
+      "scale": "log",
+      "visibleRange": { "fromDate": "2021-01-01" },
+      "ind": ["bmsb", "sma30", "sma50", "sma200"],
+      "description": "1W log desde 2021-01-01: Banda de soporte (SMA20/EMA21), SMA 30, SMA 50 y SMA 200"
+    },
+    {
+      "id": "1W_02_vwap_volumen",
+      "timeframe": "1W",
+      "scale": "log",
+      "visibleRange": { "fromDate": "2021-01-01" },
+      "ind": ["avwap", "avb1", "avb2", "vp", "hud"],
+      "anchor": {
+        "type": "all_time_high",
+        "expectedWeek": "2025-10-06",
+        "label": "Semana del máximo histórico (~126.199,63 USD)"
+      },
+      "vpRange": { "mode": "fr", "fromDate": "2024-01-01", "to": "latest", "label": "2024-01-01 → hoy" },
+      "hudPosition": "top-left",
+      "description": "1W log desde 2021-01-01: Anchored VWAP ±1σ/±2σ desde máximo histórico, Volume Profile (2024-01-01 → hoy) y HUD de riesgo"
+    },
+    {
+      "id": "1W_03_smc",
+      "timeframe": "1W",
+      "scale": "log",
+      "visibleRange": { "fromDate": "2025-01-01" },
+      "ind": ["smc_bos", "smc_strong", "smc_fvg", "smc_sweep"],
+      "description": "1W log desde 2025-01-01: BOS/CHoCH, Strong High / Weak Low, Fair Value Gaps sin mitigar y Liquidity Sweeps"
+    },
+    {
+      "id": "1W_04_tendencia_relativa",
+      "timeframe": "1W",
+      "scale": "log",
+      "visibleRange": { "fromDate": "2021-01-01" },
+      "ind": ["sma30", "rsi", "rs"],
+      "bench": "SPY",
+      "description": "1W log desde 2021-01-01: SMA 30 + RSI (14) y divergencias + Fuerza relativa Mansfield vs SPY"
+    },
+    {
+      "id": "1W_05_volatilidad_riesgo",
+      "timeframe": "1W",
+      "scale": "log",
+      "visibleRange": { "fromDate": "2021-01-01" },
+      "ind": ["sqz", "tail"],
+      "description": "1W log desde 2021-01-01: solo velas + Squeeze Momentum + Tail risk (MAX(3), drawdown y Ulcer)"
+    },
+    {
+      "id": "1W_06_gaussian",
+      "timeframe": "1W",
+      "scale": "log",
+      "visibleRange": { "fromDate": "2021-01-01" },
+      "ind": ["gc"],
+      "optional": true,
+      "description": "1W log desde 2021-01-01: Gaussian Channel (144)"
+    },
+    {
+      "id": "1D_01_medias",
+      "timeframe": "1D",
+      "scale": "lin",
+      "visibleRange": { "lastBars": 270 },
+      "ind": ["ema21", "sma50", "sma200"],
+      "description": "1D lineal últimos 270 días: EMA 21, SMA 50 y SMA 200"
+    },
+    {
+      "id": "1D_02_bandas_stops",
+      "timeframe": "1D",
+      "scale": "lin",
+      "visibleRange": { "lastBars": 270 },
+      "ind": ["bb", "ats", "donch"],
+      "ats": 2,
+      "description": "1D lineal últimos 270 días: Bandas de Bollinger (20, 2), ATR Trailing Stop (2x) y Donchian + proximidad a máximos"
+    },
+    {
+      "id": "1D_03_vwap_volumen",
+      "timeframe": "1D",
+      "scale": "lin",
+      "visibleRange": { "lastBars": 270 },
+      "ind": ["avwap", "avb1", "avb2", "vp", "hud"],
+      "anchor": {
+        "type": "max_high_before_date",
+        "referenceDate": "2026-12-03",
+        "expectedLowApprox": 50855,
+        "lookbackDays": 120,
+        "label": "Máximo de los 120 días previos al mínimo de 50.855 del 3-dic-2026"
+      },
+      "vpRange": { "mode": "vr", "label": "Rango visible (últimos 270 días)" },
+      "hudPosition": "top-left",
+      "description": "1D lineal últimos 270 días: Anchored VWAP ±1σ/±2σ desde máximo previo 120d, Volume Profile rango visible y HUD de riesgo"
+    },
+    {
+      "id": "1D_04_smc",
+      "timeframe": "1D",
+      "scale": "lin",
+      "visibleRange": { "lastBars": 90 },
+      "ind": ["smc_bos", "smc_strong", "smc_fvg", "smc_ob", "smc_sweep"],
+      "description": "1D lineal últimos 90 días: BOS/CHoCH, Strong High / Weak Low, FVG sin mitigar, Order Blocks recientes y Liquidity Sweeps"
+    },
+    {
+      "id": "1D_05_flujo",
+      "timeframe": "1D",
+      "scale": "lin",
+      "visibleRange": { "lastBars": 270 },
+      "ind": ["rvol", "cvd", "prem"],
+      "cvd": "continuous",
+      "description": "1D lineal últimos 270 días: solo velas + RVOL (20) + CVD (taker-buy continuo) + Coinbase Premium"
+    },
+    {
+      "id": "1D_06_momentum",
+      "timeframe": "1D",
+      "scale": "lin",
+      "visibleRange": { "lastBars": 270 },
+      "ind": ["rsi", "atr"],
+      "description": "1D lineal últimos 270 días: solo velas + RSI (14) y divergencias + ATR (14)"
+    },
+    {
+      "id": "1D_07_cuant_tendencia",
+      "timeframe": "1D",
+      "scale": "lin",
+      "visibleRange": { "lastBars": 270 },
+      "ind": ["tsmom", "shext", "tail"],
+      "description": "1D lineal últimos 270 días: solo velas + TSMOM escalado por volatilidad + Extensión de corto plazo + Tail risk"
+    },
+    {
+      "id": "1D_08_cuant_liquidez",
+      "timeframe": "1D",
+      "scale": "lin",
+      "visibleRange": { "lastBars": 270 },
+      "ind": ["volreg", "advol", "arm"],
+      "description": "1D lineal últimos 270 días: solo velas + Volatilidad de rango (YZ) + Volumen anormal + Amihud + Spread Abdi-Ranaldo"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "symbol": "BTCUSDT",
+  "timeframe": "1M",
+  "escala": "log",
+  "rango_visible": {
+    "desde": "2017-08-01T00:00:00.000Z",
+    "hasta": "2026-12-01T00:00:00.000Z"
+  },
+  "generado_utc": "2026-12-03T20:19:45.161Z",
+  "precio_ultimo": 52574.45,
+  "ultima_vela": {
+    "apertura_utc": "2026-12-01T00:00:00.000Z",
+    "o": 59612.77,
+    "h": 61500,
+    "l": 50855,
+    "c": 52574.45,
+    "v": 153391.34,
+    "cerrada": false
+  },
+  "ultima_vela_cerrada": {
+    "apertura_utc": "2026-11-01T00:00:00.000Z",
+    "o": 77582.02,
+    "h": 81196.01,
+    "l": 55130,
+    "c": 59612.76,
+    "v": 624763.52
+  },
+  "indicadores": {
+    "HUD de riesgo": {
+      "parametros": {
+        "atr_periodo": 14,
+        "rangos_atr": [
+          1.5,
+          2
+        ]
+      },
+      "valor_ultima_cerrada": null,
+      "valor_actual": {
+        "cierre": 52574.45,
+        "atr_14_usd": 15595.03,
+        "atr_14_pct": 29.66,
+        "vol_anual_pct": 47.8,
+        "vol_percentil": 10.84,
+        "rango_1_5x_atr": [
+          29181.91,
+          75966.99
+        ],
+        "rango_2_0x_atr": [
+          21384.4,
+          83764.5
+        ],
+        "distancia_sma50_pct": -18.96,
+        "distancia_sma200_pct": null,
+        "distancia_ultimo_avwap_pct": 26.18
+      },
+      "pendiente_5_barras": null,
+      "estado": "activo (solo última vela)"
+    }
+  },
+  "avwap": {
+    "ancla_fecha": "2022-11-01T00:00:00.000Z",
+    "ancla_precio": 18040.1,
+    "ancla_extremo": 15476,
+    "ancla_criterio": "Vela del mínimo de noviembre de 2022 (~15.476 USD) · vela 2022-11-01 (mínimo 15476)",
+    "vwap": 41667.42,
+    "+1σ": 69552.91,
+    "-1σ": 13781.92,
+    "+2σ": 97438.41,
+    "-2σ": -14103.57
+  },
+  "volume_profile": {
+    "rango": {
+      "desde": "2017-08-01T00:00:00.000Z",
+      "hasta": "2026-12-01T00:00:00.000Z",
+      "modo": "fijo"
+    },
+    "poc": 19525.06,
+    "vah": 49085.49,
+    "val": 7957.94,
+    "lvn": [
+      {
+        "desde": 13098.89,
+        "hasta": 15669.36,
+        "precio_medio": 14384.12,
+        "volumen": 2332748.53
+      },
+      {
+        "desde": 31092.19,
+        "hasta": 33662.66,
+        "precio_medio": 32377.42,
+        "volumen": 3352181.42
+      },
+      {
+        "desde": 51655.96,
+        "hasta": 54226.43,
+        "precio_medio": 52941.19,
+        "volumen": 2203850.1
+      },
+      {
+        "desde": 74790.2,
+        "hasta": 77360.67,
+        "precio_medio": 76075.44,
+        "volumen": 912624.61
+      },
+      {
+        "desde": 82501.62,
+        "hasta": 85072.09,
+        "precio_medio": 83786.85,
+        "volumen": 801090.84
+      },
+      {
+        "desde": 87642.56,
+        "hasta": 90213.03,
+        "precio_medio": 88927.79,
+        "volumen": 685212.03
+      },
+      {
+        "desde": 103065.39,
+        "hasta": 105635.86,
+        "precio_medio": 104350.62,
+        "volumen": 590602.72
+      }
+    ]
+  },
+  "avisos": []
+}

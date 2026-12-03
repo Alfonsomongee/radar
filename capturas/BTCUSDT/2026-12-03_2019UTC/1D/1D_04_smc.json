@@ -1,0 +1,191 @@
+{
+  "symbol": "BTCUSDT",
+  "timeframe": "1D",
+  "escala": "lineal",
+  "rango_visible": {
+    "desde": "2026-09-05T00:00:00.000Z",
+    "hasta": "2026-12-03T00:00:00.000Z"
+  },
+  "generado_utc": "2026-12-03T20:19:45.161Z",
+  "precio_ultimo": 52574.45,
+  "ultima_vela": {
+    "apertura_utc": "2026-12-03T00:00:00.000Z",
+    "o": 58934.83,
+    "h": 59639.82,
+    "l": 50855,
+    "c": 52574.45,
+    "v": 111539.27,
+    "cerrada": false
+  },
+  "ultima_vela_cerrada": {
+    "apertura_utc": "2026-12-02T00:00:00.000Z",
+    "o": 59696.32,
+    "h": 60751.05,
+    "l": 58800,
+    "c": 58934.83,
+    "v": 18423.83
+  },
+  "smc": {
+    "bos_choch": [
+      {
+        "tipo": "CHoCH",
+        "direccion": "bajista",
+        "precio": 74937.52,
+        "fecha": "2026-05-27T00:00:00.000Z"
+      },
+      {
+        "tipo": "CHoCH",
+        "direccion": "alcista",
+        "precio": 64700,
+        "fecha": "2026-07-14T00:00:00.000Z"
+      },
+      {
+        "tipo": "BOS",
+        "direccion": "alcista",
+        "precio": 65474.46,
+        "fecha": "2026-08-19T00:00:00.000Z"
+      },
+      {
+        "tipo": "CHoCH",
+        "direccion": "bajista",
+        "precio": 76264,
+        "fecha": "2026-09-15T00:00:00.000Z"
+      },
+      {
+        "tipo": "CHoCH",
+        "direccion": "alcista",
+        "precio": 82300,
+        "fecha": "2026-09-21T00:00:00.000Z"
+      },
+      {
+        "tipo": "CHoCH",
+        "direccion": "bajista",
+        "precio": 82563,
+        "fecha": "2026-10-08T00:00:00.000Z"
+      },
+      {
+        "tipo": "BOS",
+        "direccion": "bajista",
+        "precio": 79800,
+        "fecha": "2026-10-29T00:00:00.000Z"
+      },
+      {
+        "tipo": "BOS",
+        "direccion": "bajista",
+        "precio": 55130,
+        "fecha": "2026-12-03T00:00:00.000Z"
+      }
+    ],
+    "strong_high": {
+      "precio": 59639.82,
+      "fecha": "2026-12-03T00:00:00.000Z"
+    },
+    "weak_low": {
+      "precio": 50855,
+      "fecha": "2026-12-03T00:00:00.000Z"
+    },
+    "fvg_sin_mitigar": [
+      {
+        "desde": 84735.75,
+        "hasta": 88833.65,
+        "direccion": "bajista",
+        "fecha": "2026-01-28T00:00:00.000Z"
+      },
+      {
+        "desde": 83521.15,
+        "hasta": 85136.11,
+        "direccion": "bajista",
+        "fecha": "2026-10-06T00:00:00.000Z"
+      },
+      {
+        "desde": 82060.88,
+        "hasta": 82635.32,
+        "direccion": "bajista",
+        "fecha": "2026-10-21T00:00:00.000Z"
+      },
+      {
+        "desde": 71514.01,
+        "hasta": 73209.12,
+        "direccion": "bajista",
+        "fecha": "2026-11-11T00:00:00.000Z"
+      },
+      {
+        "desde": 68446.21,
+        "hasta": 71113.06,
+        "direccion": "bajista",
+        "fecha": "2026-11-12T00:00:00.000Z"
+      },
+      {
+        "desde": 66132.01,
+        "hasta": 67568,
+        "direccion": "bajista",
+        "fecha": "2026-11-13T00:00:00.000Z"
+      }
+    ],
+    "order_blocks": [
+      {
+        "desde": 50521,
+        "hasta": 51548.54,
+        "direccion": "alcista",
+        "fecha": "2024-02-23T00:00:00.000Z"
+      },
+      {
+        "desde": 52550,
+        "hasta": 57008,
+        "direccion": "alcista",
+        "fecha": "2024-09-06T00:00:00.000Z"
+      },
+      {
+        "desde": 82635.32,
+        "hasta": 84898,
+        "direccion": "bajista",
+        "fecha": "2026-10-21T00:00:00.000Z"
+      },
+      {
+        "desde": 58768.51,
+        "hasta": 61669.99,
+        "direccion": "bajista",
+        "fecha": "2026-11-22T00:00:00.000Z"
+      }
+    ],
+    "sweeps": [
+      {
+        "precio": 79800,
+        "extremo": 79220.74,
+        "fecha": "2026-10-24T00:00:00.000Z",
+        "lado": "alcista"
+      },
+      {
+        "precio": 74967.97,
+        "extremo": 74888,
+        "fecha": "2026-11-06T00:00:00.000Z",
+        "lado": "alcista"
+      },
+      {
+        "precio": 62535.24,
+        "extremo": 62006,
+        "fecha": "2026-11-15T00:00:00.000Z",
+        "lado": "alcista"
+      },
+      {
+        "precio": 62275,
+        "extremo": 62006,
+        "fecha": "2026-11-15T00:00:00.000Z",
+        "lado": "alcista"
+      },
+      {
+        "precio": 57800.19,
+        "extremo": 57778.35,
+        "fecha": "2026-11-20T00:00:00.000Z",
+        "lado": "alcista"
+      },
+      {
+        "precio": 52550,
+        "extremo": 50855,
+        "fecha": "2026-12-03T00:00:00.000Z",
+        "lado": "alcista"
+      }
+    ]
+  },
+  "avisos": []
+}

@@ -23,7 +23,7 @@ import {
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { WatchItem } from "@/lib/charts/categories";
-import { activeFor, type ChartState, MAX_ANCHORS, mergeChartQuery, serializeChartState } from "@/lib/charts/chart-state";
+import { activeFor, type ChartState, defaultChartState, type IndicatorId, MAX_ANCHORS, mergeChartQuery, serializeChartState } from "@/lib/charts/chart-state";
 import { type Computed, computeIndicators } from "@/lib/charts/compute";
 import { coinbaseForTf } from "@/lib/charts/crypto";
 import { crosshairLabel, tickLabel } from "@/lib/charts/format-time";
@@ -34,7 +34,7 @@ import { anchorIndexFor } from "@/lib/charts/indicators/avwap";
 import { type VolumeProfile, volumeProfile } from "@/lib/charts/indicators/volume-profile";
 import { type Layers, computeLayers } from "@/lib/charts/layers";
 import { type OverlayMarker, snapToBar } from "@/lib/charts/markers";
-import { buildReadouts } from "@/lib/charts/readouts";
+import { buildReadouts, type Readout } from "@/lib/charts/readouts";
 import { smcShapes } from "@/lib/charts/shapes";
 import { assetProfileOf } from "@/lib/charts/signals/equitySignalEngine";
 import { computeSignalLayer, type SignalAction, type SignalMarker, signalCard } from "@/lib/charts/signals/layer";
@@ -43,6 +43,15 @@ import { isIntraday, TF_LABEL, type Tf, viewBars } from "@/lib/charts/timeframes
 import type { Bar } from "@/lib/charts/types";
 import { num } from "@/lib/format";
 import { chartColor, chartPalette, isDark } from "@/lib/theme";
+import {
+  buildCaptureLegend,
+  buildCaptureOverlayLabels,
+  type CaptureConfigInput,
+  type CaptureStateInternal,
+  type CaptureVisibleRangeResolved,
+  computeVisibleLogicalWindow,
+  HUD_POS_CLASS,
+} from "./capture-support";
 import { ChartToolbar, type Patch } from "./chart-toolbar";
 import { attachDrawingsLayer } from "./drawings-layer";
 import { DrawingOverlay, DrawingRail } from "./drawing-rail";
@@ -50,6 +59,7 @@ import { type Tool, useDrawings } from "./use-drawings";
 import { WatchlistPanel } from "./watchlist-panel";
 import { LayerControls } from "./layer-controls";
 import { BandFillPrimitive } from "./primitives/band-fill";
+import { CaptureLineLabelsPrimitive } from "./primitives/capture-labels";
 import { DivergenceLinesPrimitive } from "./primitives/divergence-lines";
 import { ShapesPrimitive } from "./primitives/shapes";
 import { VolumeProfilePrimitive } from "./primitives/volume-profile";
@@ -72,6 +82,8 @@ type Props = {
   embedded?: boolean;
   /** Horizontal reference lines on the price pane (the Radar's trigger / limit / stop). */
   levels?: ChartLevel[];
+  /** Deterministic headless capture mode (only enabled via /capture/[symbol] behind RADAR_CAPTURE_MODE=1). */
+  captureMode?: boolean;
 };
 
 type PaintData = { view: Bar[]; c: Computed; layers: Layers; markers: OverlayMarker[]; qsig: SignalMarker[]; anchors: number[]; tf: Tf; benchLabel: string; vpMode: "vr" | "fr"; vpRange: [number, number] | null };
@@ -99,7 +111,7 @@ const lineData = (view: Bar[], v: (number | null)[] | undefined, color?: (i: num
   });
 
 /** Interactive chart of the advanced module (ADR-0018). Client-only: candles, up to 18 indicators with no cap, crypto live feed and the 5-minute refresh. */
-export function AdvancedChart({ symbol, name, kind, initialState, initial, markers, watchlist, embedded = false, levels = [] }: Props) {
+export function AdvancedChart({ symbol, name, kind, initialState, initial, markers, watchlist, embedded = false, levels = [], captureMode = false }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const [state, setState] = useState<ChartState>(initialState);
@@ -108,6 +120,17 @@ export function AdvancedChart({ symbol, name, kind, initialState, initial, marke
   const workspaceRef = useRef<HTMLDivElement>(null);
   const [fs, setFs] = useState(false);
   const [listOpen, setListOpen] = useState(!embedded);
+  const configSeqRef = useRef(0);
+  const paintedConfigSeqRef = useRef(-1);
+  const renderSeqRef = useRef(0);
+  const vpProfileRef = useRef<VolumeProfile | null>(null);
+  const recomputeVpRef = useRef<((d: PaintData) => void) | null>(null);
+  const visibleRangeRef = useRef<CaptureVisibleRangeResolved | null>(null);
+  const [captureCfg, setCaptureCfg] = useState<CaptureStateInternal>({ configSeq: 0, visibleRange: null, hudPosition: "top-left", candleClosed: null });
+  const captureCfgRef = useRef(captureCfg);
+  useEffect(() => {
+    captureCfgRef.current = captureCfg;
+  });
   useEffect(() => {
     const on = () => setFs(document.fullscreenElement !== null && document.fullscreenElement === workspaceRef.current);
     document.addEventListener("fullscreenchange", on);
@@ -136,7 +159,7 @@ export function AdvancedChart({ symbol, name, kind, initialState, initial, marke
 
   const active = useMemo(() => activeFor(state.ind, kind, state.tf, symbol), [state.ind, kind, state.tf, symbol]);
   const stock = useStockFeed({ enabled: kind === "stock", symbol, tf: state.tf, ext: state.ext, mode: state.refresh, initial });
-  const crypto = useCryptoFeed({ enabled: kind === "crypto", symbol: symbol as CryptoSymbol, tf: state.tf, wantPremium: active.has("prem") });
+  const crypto = useCryptoFeed({ enabled: kind === "crypto", symbol: symbol as CryptoSymbol, tf: state.tf, wantPremium: active.has("prem"), freeze: captureMode });
   const base = kind === "stock" ? stock.base : crypto.base;
   const view = useMemo(() => viewBars(base, state.tf, kind), [base, state.tf, kind]);
   const bench = useBenchmark({ enabled: active.has("rs") || active.has("bres") || (active.has("qsig") && assetProfileOf(symbol) === "SINGLE_STOCK"), bench: state.bench, tf: state.tf });
@@ -176,7 +199,7 @@ export function AdvancedChart({ symbol, name, kind, initialState, initial, marke
 
   // ---- build (structure): runs when the set of series changes, not on every new candle ----
   const levelsKey = levels.map((l) => `${l.title}:${l.price}:${l.color}`).join(",");
-  const structure = [symbol, state.tf, state.scale, [...active].sort().join(","), state.av.join(","), state.vpm, state.ph, kind, view.length > 0, fs, levelsKey].join("|");
+  const structure = [symbol, state.tf, state.scale, [...active].sort().join(","), state.av.join(","), state.vpm, state.ph, kind, view.length > 0, fs, levelsKey, captureMode].join("|");
   useEffect(() => {
     const el = containerRef.current;
     if (!el || !dataRef.current || dataRef.current.view.length === 0) return;
@@ -200,6 +223,7 @@ export function AdvancedChart({ symbol, name, kind, initialState, initial, marke
     let paneIdx = 0;
     const nextPane = () => ++paneIdx;
     const noLabels = { priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false } as const;
+    const capTitle = (title: string) => (captureMode ? {} : { title });
 
     // Pane 0: candles, volume and overlays
     const candles = chart.addSeries(CandlestickSeries, { upColor: pal.gain, downColor: pal.loss, wickUpColor: pal.gain, wickDownColor: pal.loss, borderVisible: false }, 0);
@@ -212,7 +236,7 @@ export function AdvancedChart({ symbol, name, kind, initialState, initial, marke
 
     for (const id of ["sma20", "ema21", "sma30", "sma50", "sma200"] as const) {
       if (!active.has(id)) continue;
-      const s = chart.addSeries(LineSeries, { ...noLabels, color: MA_COLOR[id], lineWidth: id === "sma50" || id === "sma200" ? 2 : 1, title: id === "ema21" ? "EMA21" : id.toUpperCase() }, 0);
+      const s = chart.addSeries(LineSeries, { ...noLabels, color: MA_COLOR[id], lineWidth: id === "sma50" || id === "sma200" ? 2 : 1, ...capTitle(id === "ema21" ? "EMA21" : id.toUpperCase()) }, 0);
       add((d) => {
         const line = d.c.ribbon?.lines.find((l) => l.id === id);
         s.setData(lineData(d.view, line?.values, (i) => (line?.slope[i] === "down" ? fade(MA_COLOR[id], 0.45) : MA_COLOR[id])));
@@ -224,21 +248,24 @@ export function AdvancedChart({ symbol, name, kind, initialState, initial, marke
       add((d) => band.setPoints(d.view.map((b, i) => ({ t: b.t, upper: d.c.ribbon?.bmsb?.upper[i] ?? null, lower: d.c.ribbon?.bmsb?.lower[i] ?? null, color: "rgba(56,189,248,0.14)" }))));
     }
     if (active.has("bb")) {
-      const mk = (title: string, style: LineStyle) => chart.addSeries(LineSeries, { ...noLabels, color: "#94a3b8", lineWidth: 1, lineStyle: style, title }, 0);
-      const [up, mid, lo] = [mk("BB+", LineStyle.Solid), mk("BB", LineStyle.Dashed), mk("BB−", LineStyle.Solid)];
+      const mk = (title: string, style: LineStyle, noScale = false) =>
+        chart.addSeries(LineSeries, { ...noLabels, color: "#94a3b8", lineWidth: 1, lineStyle: style, ...capTitle(title), ...(noScale ? { autoscaleInfoProvider: () => null } : {}) }, 0);
+      const logBb = captureMode && state.scale === "log";
+      const [up, mid, lo] = [mk("BB+", LineStyle.Solid, logBb), mk("BB", LineStyle.Dashed), mk("BB−", LineStyle.Solid, logBb)];
       const band = new BandFillPrimitive([]);
       candles.attachPrimitive(band);
       add((d) => {
+        const bbLo = logBb ? d.c.bb?.lower.map((v) => (typeof v === "number" && v > 0 ? v : null)) : d.c.bb?.lower;
         up.setData(lineData(d.view, d.c.bb?.upper));
         mid.setData(lineData(d.view, d.c.bb?.mid));
-        lo.setData(lineData(d.view, d.c.bb?.lower));
-        band.setPoints(d.view.map((b, i) => ({ t: b.t, upper: d.c.bb?.upper[i] ?? null, lower: d.c.bb?.lower[i] ?? null, color: "rgba(148,163,184,0.10)" })));
+        lo.setData(lineData(d.view, bbLo));
+        band.setPoints(d.view.map((b, i) => ({ t: b.t, upper: d.c.bb?.upper[i] ?? null, lower: bbLo?.[i] ?? null, color: "rgba(148,163,184,0.10)" })));
       });
     }
     if (active.has("gc")) {
-      const mid = chart.addSeries(LineSeries, { ...noLabels, color: pal.gain, lineWidth: 2, title: "Gaussian" }, 0);
-      const up = chart.addSeries(LineSeries, { ...noLabels, color: "#64748b", lineWidth: 1, title: "G+" }, 0);
-      const lo = chart.addSeries(LineSeries, { ...noLabels, color: "#64748b", lineWidth: 1, title: "G−" }, 0);
+      const mid = chart.addSeries(LineSeries, { ...noLabels, color: pal.gain, lineWidth: 2, ...capTitle("Gaussian") }, 0);
+      const up = chart.addSeries(LineSeries, { ...noLabels, color: "#64748b", lineWidth: 1, ...capTitle("G+") }, 0);
+      const lo = chart.addSeries(LineSeries, { ...noLabels, color: "#64748b", lineWidth: 1, ...capTitle("G−") }, 0);
       const band = new BandFillPrimitive([]);
       candles.attachPrimitive(band);
       add((d) => {
@@ -250,12 +277,12 @@ export function AdvancedChart({ symbol, name, kind, initialState, initial, marke
       });
     }
     if (active.has("ats")) {
-      const s = chart.addSeries(LineSeries, { ...noLabels, color: pal.gain, lineWidth: 1, lineStyle: LineStyle.LargeDashed, title: `Stop ATR ${state.ats}×` }, 0);
+      const s = chart.addSeries(LineSeries, { ...noLabels, color: pal.gain, lineWidth: 1, lineStyle: LineStyle.LargeDashed, ...capTitle(`Stop ATR ${state.ats}×`) }, 0);
       add((d) => s.setData(lineData(d.view, d.c.ats?.stop, (i) => (d.c.ats?.dir[i] === "down" ? pal.loss : pal.gain))));
     }
     if (active.has("lrb")) {
       const lines: { get: (c: Computed) => (number | null)[] | undefined; s: ISeriesApi<"Line"> }[] = [];
-      const mk = (title: string, color: string, style: LineStyle, get: (c: Computed) => (number | null)[] | undefined) => lines.push({ get, s: chart.addSeries(LineSeries, { ...noLabels, color, lineWidth: 1, lineStyle: style, title }, 0) });
+      const mk = (title: string, color: string, style: LineStyle, get: (c: Computed) => (number | null)[] | undefined) => lines.push({ get, s: chart.addSeries(LineSeries, { ...noLabels, color, lineWidth: 1, lineStyle: style, ...capTitle(title) }, 0) });
       mk("Regresión (descriptiva)", "#f59e0b", LineStyle.Solid, (c) => c.lrb?.mid);
       mk("+1σ", "#f59e0b", LineStyle.Dotted, (c) => c.lrb?.bands[0]?.upper);
       mk("−1σ", "#f59e0b", LineStyle.Dotted, (c) => c.lrb?.bands[0]?.lower);
@@ -265,7 +292,7 @@ export function AdvancedChart({ symbol, name, kind, initialState, initial, marke
     }
     if (active.has("donch")) {
       // The channel does not take part in the autoscale: a 252-bar channel would squash the candles.
-      const mk = (title: string, color: string, style: LineStyle) => chart.addSeries(LineSeries, { ...noLabels, color, lineWidth: 1, lineStyle: style, title, autoscaleInfoProvider: () => null }, 0);
+      const mk = (title: string, color: string, style: LineStyle) => chart.addSeries(LineSeries, { ...noLabels, color, lineWidth: 1, lineStyle: style, ...capTitle(title), autoscaleInfoProvider: () => null }, 0);
       const up = mk("Donchian+", "#4ade80", LineStyle.Solid);
       const mid = mk("Donchian·", "#94a3b8", LineStyle.Dashed);
       const lo = mk("Donchian−", "#f87171", LineStyle.Solid);
@@ -281,7 +308,7 @@ export function AdvancedChart({ symbol, name, kind, initialState, initial, marke
       state.av.forEach((anchorT, k) => {
         const color = AV_COLOR[k % AV_COLOR.length] as string;
         // The sigma bands do not take part in the price autoscale, so a wide band never squashes the candles.
-        const mk = (title: string, width: 1 | 2, style: LineStyle, band = false) => chart.addSeries(LineSeries, { ...noLabels, color, lineWidth: width, lineStyle: style, title, ...(band ? { autoscaleInfoProvider: () => null } : {}) }, 0);
+        const mk = (title: string, width: 1 | 2, style: LineStyle, band = false) => chart.addSeries(LineSeries, { ...noLabels, color, lineWidth: width, lineStyle: style, ...capTitle(title), ...(band ? { autoscaleInfoProvider: () => null } : {}) }, 0);
         const main = mk(`AVWAP ${k + 1}`, 2, LineStyle.Solid);
         const b1 = active.has("avb1") ? [mk("+1σ", 1, LineStyle.Dotted, true), mk("−1σ", 1, LineStyle.Dotted, true)] : null;
         const b2 = active.has("avb2") ? [mk("+2σ", 1, LineStyle.Dashed, true), mk("−2σ", 1, LineStyle.Dashed, true)] : null;
@@ -321,6 +348,7 @@ export function AdvancedChart({ symbol, name, kind, initialState, initial, marke
             profile = volumeProfile(d.view, r ? Math.max(0, Math.floor(r.from)) : 0, r ? Math.min(n - 1, Math.ceil(r.to)) : n - 1);
           }
         }
+        if (captureMode) vpProfileRef.current = profile;
         const key = `${n}|${profile?.fromIndex}|${profile?.toIndex}|${profile?.total}`;
         if (key !== last) {
           last = key;
@@ -328,6 +356,13 @@ export function AdvancedChart({ symbol, name, kind, initialState, initial, marke
         }
       };
       add(compute);
+      if (captureMode) {
+        recomputeVpRef.current = compute;
+        cleanups.push(() => {
+          recomputeVpRef.current = null;
+          vpProfileRef.current = null;
+        });
+      }
       // Visible Range: recompute while panning or zooming, at most once per animation frame
       let raf = 0;
       chart.timeScale().subscribeVisibleLogicalRangeChange(() => {
@@ -408,7 +443,7 @@ export function AdvancedChart({ symbol, name, kind, initialState, initial, marke
     }
     if (active.has("sqz")) {
       const p = nextPane();
-      const h = chart.addSeries(HistogramSeries, { priceLineVisible: false, lastValueVisible: false, title: "Squeeze" }, p);
+      const h = chart.addSeries(HistogramSeries, { priceLineVisible: false, lastValueVisible: captureMode, title: "Squeeze" }, p);
       const z = chart.addSeries(LineSeries, { ...noLabels, color: pal.faint, lineWidth: 1 }, p);
       const zm = createSeriesMarkers(z, []);
       add((d) => {
@@ -506,7 +541,7 @@ export function AdvancedChart({ symbol, name, kind, initialState, initial, marke
     }
     if (active.has("advol")) {
       const p = nextPane();
-      const h = chart.addSeries(HistogramSeries, { priceLineVisible: false, lastValueVisible: false, title: "η vol. $" }, p);
+      const h = chart.addSeries(HistogramSeries, { priceLineVisible: false, lastValueVisible: captureMode, title: "η vol. $" }, p);
       const z = chart.addSeries(LineSeries, { ...noLabels, color: "#22d3ee", lineWidth: 1, priceScaleId: "illiqz", title: "ILLIQ z" }, p);
       z.priceScale().applyOptions({ scaleMargins: { top: 0.1, bottom: 0.1 } });
       add((d) => {
@@ -590,15 +625,30 @@ export function AdvancedChart({ symbol, name, kind, initialState, initial, marke
       });
     }
 
+    const captureLabels = captureMode ? new CaptureLineLabelsPrimitive() : null;
+    if (captureLabels) candles.attachPrimitive(captureLabels);
+
     const panes = chart.panes();
     // Heights in pixels: the price pane keeps its protagonism, lower panes are compact (or tall with "Paneles: Amplios").
     // The price pane follows the window: in full screen it fills it (minus the lower panes); otherwise it takes what is left under the toolbars, between 420 and 720 px.
-    const px = PANE_PX[state.ph];
+    const px = captureMode ? (paneIdx >= 3 ? 160 : 190) : PANE_PX[state.ph];
     const vh = window.innerHeight;
-    const h0 = el.clientWidth < 640 ? 380 : fs ? Math.max(320, vh - 170 - paneIdx * px) : Math.min(720, Math.max(420, vh - 360));
+    const availH = el.clientHeight > 100 ? el.clientHeight : vh - 120;
+    const h0 = captureMode
+      ? Math.max(320, availH - paneIdx * px - 30)
+      : el.clientWidth < 640
+        ? 380
+        : fs
+          ? Math.max(320, vh - 170 - paneIdx * px)
+          : Math.min(720, Math.max(420, vh - 360));
     // Stretch factors proportional to the wanted pixels (a sequence of `setHeight` calls rescales the panes already set, which squashed the lower panes once there were six or more).
     panes[0]?.setStretchFactor(h0);
     for (const p of panes.slice(1)) p.setStretchFactor(px);
+    if (captureMode) {
+      for (let i = 1; i <= paneIdx; i++) {
+        chart.priceScale("right", i).applyOptions({ mode: PriceScaleMode.Normal });
+      }
+    }
     chart.subscribeCrosshairMove((param) => setHoverT(typeof param.time === "number" ? param.time : null));
 
     const paint: Painter = (d) => {
@@ -606,7 +656,24 @@ export function AdvancedChart({ symbol, name, kind, initialState, initial, marke
       const range: LogicalRange | null = prev ? chart.timeScale().getVisibleLogicalRange() : null;
       for (const p of painters) p(d);
       const n = d.view.length;
-      if (range && prev) {
+      if (captureMode) {
+        const overlayLabels = buildCaptureOverlayLabels(d, active, state.ats, pal);
+        const hasSmc = ["smc_bos", "smc_strong", "smc_fvg", "smc_ob", "smc_sweep"].some((id) => active.has(id as never));
+        const win = computeVisibleLogicalWindow(d.view, captureCfgRef.current.visibleRange, DEFAULT_BARS[d.tf], active.has("vp"), overlayLabels.length > 0 || hasSmc, captureCfgRef.current.rightPadBars);
+        if (win) {
+          chart.timeScale().setVisibleLogicalRange({ from: win.logicalFrom, to: win.logicalTo });
+          visibleRangeRef.current = {
+            fromIndex: win.fromIndex,
+            toIndex: win.toIndex,
+            fromTs: (d.view[win.fromIndex] as Bar).t,
+            toTs: (d.view[win.toIndex] as Bar).t,
+          };
+          recomputeVpRef.current?.(d);
+        }
+        captureLabels?.setLabels(overlayLabels, n ? (d.view[n - 1] as Bar).t : null, active.has("vp"));
+        paintedConfigSeqRef.current = captureCfgRef.current.configSeq;
+        renderSeqRef.current += 1;
+      } else if (range && prev) {
         const shift = range.to >= prev.len - 1 ? n - prev.len : 0; // at the live edge: follow new candles
         chart.timeScale().setVisibleLogicalRange({ from: range.from + shift, to: range.to + shift });
       } else {
@@ -615,7 +682,7 @@ export function AdvancedChart({ symbol, name, kind, initialState, initial, marke
       if (built.current) built.current.len = n;
     };
     built.current = { chart, paint, panes: paneIdx, len: 0 };
-    el.style.height = `${h0 + paneIdx * px + 30}px`;
+    if (!captureMode) el.style.height = `${h0 + paneIdx * px + 30}px`;
     paint(dataRef.current);
     layer.sync();
     return () => {
@@ -630,7 +697,7 @@ export function AdvancedChart({ symbol, name, kind, initialState, initial, marke
   // ---- data: repaint when candles or indicator values change (live ticks, refresh) without rebuilding the chart ----
   useEffect(() => {
     if (built.current && dataRef.current) built.current.paint(dataRef.current);
-  }, [view, computed, layers, shownMarkers, signalLayer, state.bench, state.av, state.vpm, state.vpr]);
+  }, [view, computed, layers, shownMarkers, signalLayer, state.bench, state.av, state.vpm, state.vpr, captureCfg]);
 
   useEffect(() => {
     layerRef.current?.sync();
@@ -652,12 +719,234 @@ export function AdvancedChart({ symbol, name, kind, initialState, initial, marke
     if (containerRef.current) containerRef.current.style.cursor = anchorMode ? "crosshair" : "";
   }, [anchorMode]);
 
+  const captureSnapRef = useRef<{
+    symbol: string;
+    state: ChartState;
+    active: IndicatorId[];
+    view: Bar[];
+    computed: Computed;
+    layers: Layers;
+    hud: ReturnType<typeof riskHud>;
+    readouts: Readout[];
+    cryptoStatus: string;
+    cryptoError: string | null;
+    benchLoading: boolean;
+    benchError: string | null;
+    coinbaseDone: boolean;
+    premiumError: string | null;
+  } | null>(null);
+  useEffect(() => {
+    if (!captureMode) return;
+    captureSnapRef.current = {
+      symbol,
+      state,
+      active: [...active],
+      view,
+      computed,
+      layers,
+      hud,
+      readouts,
+      cryptoStatus: crypto.status,
+      cryptoError: crypto.error,
+      benchLoading: bench.loading,
+      benchError: bench.error,
+      coinbaseDone: crypto.coinbaseDone,
+      premiumError: crypto.premiumError,
+    };
+  });
+
+  useEffect(() => {
+    if (!captureMode) return;
+    window.__radarCapture = {
+      applyConfig: (cfg: CaptureConfigInput) => {
+        const nextSeq = ++configSeqRef.current;
+        const d = defaultChartState(symbol);
+        const nextState: ChartState = {
+          ...d,
+          tf: cfg.tf ?? d.tf,
+          scale: cfg.scale ?? d.scale,
+          ind: cfg.ind ?? [],
+          bench: cfg.bench ?? d.bench,
+          cvd: cfg.cvd ?? d.cvd,
+          ats: cfg.ats ?? d.ats,
+          av: cfg.av ?? [],
+          vpm: cfg.vpm ?? "vr",
+          vpr: cfg.vpr ?? null,
+          ph: cfg.ph ?? "c",
+        };
+        setState(nextState);
+        setCaptureCfg({
+          configSeq: nextSeq,
+          visibleRange: cfg.visibleRange ?? null,
+          hudPosition: cfg.hudPosition ?? "top-left",
+          rightPadBars: cfg.rightPadBars,
+          candleClosed: cfg.candleClosed ?? null,
+        });
+        return nextSeq;
+      },
+      getStatus: () => {
+        const m = captureSnapRef.current;
+        const activeSet = new Set(m?.active ?? []);
+        const cryptoReady = m?.cryptoStatus === "frozen";
+        const benchReady = !activeSet.has("rs") || !m?.benchLoading;
+        const cbReady = !activeSet.has("prem") || Boolean(m?.coinbaseDone);
+        const vpReady = !activeSet.has("vp") || vpProfileRef.current !== null;
+        const painted = paintedConfigSeqRef.current === configSeqRef.current && built.current !== null;
+        return {
+          ready: Boolean(m && m.view.length > 0 && cryptoReady && benchReady && cbReady && vpReady && painted),
+          configSeq: configSeqRef.current,
+          paintedConfigSeq: paintedConfigSeqRef.current,
+          renderSeq: renderSeqRef.current,
+          barCount: m?.view.length ?? 0,
+          tf: m?.state.tf ?? initialState.tf,
+          scale: m?.state.scale ?? initialState.scale,
+          activeInd: m?.active ?? [],
+          cryptoStatus: m?.cryptoStatus ?? "loading",
+          cryptoError: m?.cryptoError ?? null,
+          benchLoading: m?.benchLoading ?? false,
+          benchError: m?.benchError ?? null,
+          coinbaseDone: m?.coinbaseDone ?? true,
+          premiumError: m?.premiumError ?? null,
+          vpReady,
+        };
+      },
+      getExportData: () => {
+        const m = captureSnapRef.current;
+        if (!m) return null;
+        return {
+          symbol: m.symbol,
+          tf: m.state.tf,
+          scale: m.state.scale,
+          active: m.active,
+          state: m.state,
+          bars: m.view,
+          visibleRange: visibleRangeRef.current,
+          computed: m.computed,
+          layers: m.layers,
+          hud: m.hud,
+          volumeProfile: vpProfileRef.current,
+          readouts: m.readouts,
+          benchError: m.benchError,
+          premiumError: m.premiumError,
+        };
+      },
+    };
+    return () => {
+      delete window.__radarCapture;
+    };
+  }, [captureMode, symbol, initialState.tf, initialState.scale]);
+
+  const captureLegend = useMemo(
+    () =>
+      captureMode
+        ? buildCaptureLegend(
+            { view, c: computed, layers, anchors: active.has("avwap") ? state.av : [], benchLabel: state.bench },
+            active,
+            state.ats,
+            { gain: "#4fbf87", loss: "#f0685b", ink: "#f5f5f5" },
+          )
+        : [],
+    [captureMode, view, computed, layers, active, state.av, state.bench, state.ats],
+  );
+
   const loading = kind === "crypto" ? crypto.status === "loading" && view.length === 0 : false;
   const failure = kind === "crypto" ? (crypto.status === "error" ? crypto.error : null) : initial ? null : "Sin datos";
   const badge =
     kind === "crypto"
-      ? { label: crypto.status === "live" ? "Binance WS · en vivo" : crypto.status === "reconnecting" ? "Binance REST · reconectando…" : crypto.status === "error" ? "Binance · sin conexión" : "Binance · cargando…", fetchedAt: crypto.fetchedAt, live: crypto.status === "live", note: crypto.premiumError ?? bench.error }
+      ? {
+          label:
+            crypto.status === "live"
+              ? "Binance WS · en vivo"
+              : crypto.status === "frozen"
+                ? "Binance · snapshot congelado"
+                : crypto.status === "reconnecting"
+                  ? "Binance REST · reconectando…"
+                  : crypto.status === "error"
+                    ? "Binance · sin conexión"
+                    : "Binance · cargando…",
+          fetchedAt: crypto.fetchedAt,
+          live: crypto.status === "live",
+          note: crypto.premiumError ?? bench.error,
+        }
       : { label: stock.meta?.label ?? "Sin fuente", fetchedAt: stock.meta?.fetchedAt ?? null, live: false, note: stock.meta?.note ?? bench.error };
+
+  if (captureMode) {
+    return (
+      <div ref={workspaceRef} className="bg-background text-foreground flex h-full w-full flex-col gap-1.5 overflow-hidden px-3 py-2">
+        <header className="border-border/70 flex shrink-0 flex-col gap-1 border-b pb-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-semibold tracking-tight">{symbol}</span>
+              {name && <span className="text-muted-foreground text-xs">{name}</span>}
+              <span className="bg-muted rounded px-1.5 py-0.5 text-xs font-semibold">{TF_LABEL[state.tf]}</span>
+              <span className="bg-muted rounded px-1.5 py-0.5 text-xs">{state.scale === "log" ? "Escala log" : "Escala lineal"}</span>
+              {captureCfg.candleClosed !== null && (
+                <span className={`rounded px-1.5 py-0.5 text-xs font-medium ${captureCfg.candleClosed ? "bg-muted text-foreground" : "bg-amber-500/15 text-amber-400"}`}>
+                  {captureCfg.candleClosed ? "Vela cerrada" : "Vela en curso"}
+                </span>
+              )}
+            </div>
+            {bar && (
+              <div className="flex flex-wrap items-center gap-x-3 text-xs tabular-nums">
+                <span>
+                  <span className="text-muted-foreground">A </span>
+                  {num(bar.o, 2)}
+                </span>
+                <span>
+                  <span className="text-muted-foreground">M </span>
+                  {num(bar.h, 2)}
+                </span>
+                <span>
+                  <span className="text-muted-foreground">m </span>
+                  {num(bar.l, 2)}
+                </span>
+                <span>
+                  <span className="text-muted-foreground">C </span>
+                  {num(bar.c, 2)}
+                </span>
+                {prevBar && (
+                  <span className={bar.c >= prevBar.c ? "text-green-500" : "text-red-500"}>
+                    {(((bar.c - prevBar.c) / prevBar.c) * 100).toLocaleString("es-ES", { signDisplay: "always", maximumFractionDigits: 2 })} %
+                  </span>
+                )}
+                <span className="text-muted-foreground">Vol {bar.v.toLocaleString("es-ES", { maximumFractionDigits: 0 })}</span>
+                <span className="text-muted-foreground">({new Date(bar.t * 1000).toISOString().slice(0, 10)})</span>
+              </div>
+            )}
+          </div>
+          {(captureLegend.length > 0 || readouts.length > 0) && (
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 text-xs">
+              {captureLegend.map((item) => (
+                <span key={item.id} className="inline-flex items-center gap-1.5 font-medium">
+                  <span aria-hidden className="inline-block h-0.5 w-3.5" style={{ backgroundColor: item.dashed ? "transparent" : item.color, borderTop: item.dashed ? `2px dashed ${item.color}` : undefined }} />
+                  <span>{item.label}</span>
+                  {item.detail && <span className="text-muted-foreground tabular-nums">{item.detail}</span>}
+                </span>
+              ))}
+              {readouts.map((r) => (
+                <span key={`rd-${r.id}`} className={`tabular-nums ${r.tone === "up" ? "text-green-500" : r.tone === "down" ? "text-red-500" : r.tone === "warn" ? "text-amber-500" : "text-muted-foreground"}`}>
+                  {r.label}: {r.value}
+                </span>
+              ))}
+            </div>
+          )}
+        </header>
+        <div className="relative min-h-0 flex-1 w-full">
+          {hud && <RiskHudPanel hud={hud} unit="$" className={HUD_POS_CLASS[captureCfg.hudPosition]} />}
+          <div ref={containerRef} className="h-full w-full" />
+          {loading && <div className="text-muted-foreground absolute inset-0 grid place-items-center text-sm">Cargando velas…</div>}
+          {failure && (
+            <div role="alert" className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-red-600">
+              {failure}
+            </div>
+          )}
+        </div>
+        <div className="shrink-0">
+          <SourceBadge label={badge.label} fetchedAt={badge.fetchedAt} note={badge.note} live={false} status={`${TF_LABEL[state.tf]} · hora UTC`} />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div ref={workspaceRef} className={`flex flex-col gap-2 ${fs ? "bg-background h-screen overflow-auto p-3" : ""}`}>

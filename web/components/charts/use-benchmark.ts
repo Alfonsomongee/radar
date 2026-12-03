@@ -9,7 +9,7 @@ import { fetchBinanceHistory } from "./use-crypto-feed";
 
 /** Benchmark candles for the Mansfield pane, loaded only while that pane is on. Stock benchmarks come from the authenticated route (daily
  * history aggregated like the chart); BTCUSDT comes from Binance. A pair that cannot be built (crypto benchmark on 5m/15m/1h) gives `null`. */
-export function useBenchmark(p: { enabled: boolean; bench: Benchmark; tf: Tf }): { bars: Bar[] | null; error: string | null } {
+export function useBenchmark(p: { enabled: boolean; bench: Benchmark; tf: Tf }): { bars: Bar[] | null; error: string | null; loading: boolean } {
   const [state, setState] = useState<{ key: string; bars: Bar[] | null; error: string | null }>({ key: "", bars: null, error: null });
   const key = `${p.bench}|${p.tf}`;
   useEffect(() => {
@@ -32,5 +32,5 @@ export function useBenchmark(p: { enabled: boolean; bench: Benchmark; tf: Tf }):
       cancelled = true;
     };
   }, [p.enabled, p.bench, p.tf, key]);
-  return state.key === key ? { bars: state.bars, error: state.error } : { bars: null, error: null };
+  return state.key === key ? { bars: state.bars, error: state.error, loading: false } : { bars: null, error: null, loading: p.enabled };
 }
